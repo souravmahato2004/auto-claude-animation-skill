@@ -1,0 +1,29 @@
+# secrets: never commit
+channel/*/secrets/
+*.env
+.env*
+*token*.json
+*client_secret*.json
+
+# environments / installs
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+
+# generated media (re-made by the pipeline)
+studio3d/out/
+studio3d/.remotion-tmp/
+projects/*/audio/*
+projects/*/final/*
+projects/*/render/*
+projects/*/refs/*
+!projects/_template/*/.gitkeep
+*.mp4
+*.mp3
+*.wav
+*.mov
+*.m4a
+*.webm
+assets3d/kenney/zips/

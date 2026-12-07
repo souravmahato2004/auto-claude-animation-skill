@@ -1,0 +1,9 @@
+{
+  "name": "Your English Channel",
+  "handle": "@YourEnglishChannel",
+  "channel_id": "",
+  "timezone": "+05:30",
+  "defaults": { "made_for_kids": "no", "language": "en", "category": "1", "synthetic": "no" },
+  "client_secret": "channel/hindi/secrets/client_secret.json",
+  "token": "channel/english/secrets/token.json"
+}

@@ -1,0 +1,14 @@
+# Core (2D engine, tools, QA)
+numpy>=2.0
+pillow>=10.0
+pycairo>=1.25
+scipy>=1.11
+requests>=2.31
+
+# YouTube upload (optional)
+google-api-python-client>=2.100
+google-auth-oauthlib>=1.2
+google-auth-httplib2>=0.2
+
+# Word timestamps with Whisper on Apple Silicon (optional, Mac M-series only)
+mlx-whisper>=0.4 ; sys_platform == "darwin" and platform_machine == "arm64"
