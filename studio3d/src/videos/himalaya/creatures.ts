@@ -1,0 +1,219 @@
+// Our own flat drawings for Bhaag 1 (same Pen + plum ink as toon.ts): Bholu the yak (side view, walk / stand / graze /
+// chew), the swimming ammonite, the fossil spiral (decal), the hoofprint in mud (wet -> dry), seaweed, bubbles, light rays.
+import { Pen, INK, mix, shade } from "./toon";
+
+type P2 = [number, number];
+const TAU = Math.PI * 2;
+const ell = (cx: number, cy: number, rx: number, ry: number, n = 40, rot = 0, wob = 0, seed = 1): P2[] => {
+  const out: P2[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * TAU, k = 1 + wob * Math.sin(a * 5 + seed) * Math.cos(a * 3 + seed * 2);
+    const x = Math.cos(a) * rx * k, y = Math.sin(a) * ry * k;
+    out.push([cx + x * Math.cos(rot) - y * Math.sin(rot), cy + x * Math.sin(rot) + y * Math.cos(rot)]);
+  }
+  return out;
+};
+const curve = (a: P2, k: P2, b: P2, n = 10): P2[] => {
+  const c: P2 = [2 * k[0] - (a[0] + b[0]) / 2, 2 * k[1] - (a[1] + b[1]) / 2], out: P2[] = [];
+  for (let i = 0; i <= n; i++) { const t = i / n, s = 1 - t; out.push([s * s * a[0] + 2 * s * t * c[0] + t * t * b[0], s * s * a[1] + 2 * s * t * c[1] + t * t * b[1]]); }
+  return out;
+};
+
+// ---------------- Bholu (yak), design 1100 x 800, hooves on y = 780, facing +x (right) ----------------
+export const YAK_W = 1100, YAK_H = 800, YAK_SOLE = 780;
+const FUR = "#38313a", FUR_LIT = "#5a4f5a", FUR_DARK = "#241e26", HORN = "#c9c1b0", HOOF = "#2a2226", MUZZLE = "#5b4a50", PATCH = "#f3efe6", BELL = "#d9a531";
+export type YakMode = "stand" | "walk" | "graze" | "chew";
+export type YakOpts = { mode?: YakMode; phase?: number; chew?: number; blink?: number; head?: number; light?: number };
+export const yak = (p: Pen, o: YakOpts = {}) => {
+  const { mode = "stand", phase = 0, chew = 0, blink = 0 } = o;
+  const walk = mode === "walk";
+  const bob = walk ? 6 * Math.cos(2 * TAU * phase) : 0;
+  const by = 430 + bob; // body centre
+  // legs: far pair darker, drawn first. Hip / shoulder anchors; walk = 4-beat cycle
+  const legs: { x: number; ph: number; far: boolean }[] = [
+    { x: 330, ph: 0.5, far: true }, { x: 690, ph: 0.0, far: true }, { x: 370, ph: 0.0, far: false }, { x: 730, ph: 0.5, far: false },
+  ];
+  const leg = (L: { x: number; ph: number; far: boolean }) => {
+    const c = (((phase + L.ph) % 1) + 1) % 1;
+    let fx = L.x, lift = 0;
+    if (walk) { if (c < 0.6) fx = L.x + 70 - (c / 0.6) * 140; else { const s = (c - 0.6) / 0.4; fx = L.x - 70 + s * 140; lift = 38 * Math.sin(Math.PI * s); } }
+    const top: P2 = [L.x, by + 90], knee: P2 = [(L.x + fx) / 2 + 8, by + 210 - lift * 0.5], foot: P2 = [fx, YAK_SOLE - 22 - lift];
+    const col = L.far ? FUR_DARK : FUR;
+    p.line([top, knee, foot], col, 56, true);
+    p.poly([[foot[0] - 30, foot[1] - 6], [foot[0] + 30, foot[1] - 6], [foot[0] + 34, foot[1] + 22], [foot[0] - 32, foot[1] + 22]], HOOF, 9);
+    p.stroke([[foot[0] + 2, foot[1]], [foot[0] + 2, foot[1] + 20]], 4, "#120c10"); // split hoof
+  };
+  legs.filter((l) => l.far).forEach(leg);
+  // tail with a tuft
+  const tsw = walk ? 14 * Math.sin(TAU * phase) : 6 * Math.sin(TAU * phase * 0.5);
+  p.line(curve([200, by - 60], [150, by + 30], [158 + tsw, by + 150]), FUR, 22, true);
+  p.poly(ell(160 + tsw, by + 185, 30, 55, 24, 0.15, 0.25, 3), FUR_DARK, 9);
+  // body: big shaggy barrel with a hump over the shoulders and a hairy skirt
+  const body: P2[] = [];
+  for (let i = 0; i <= 64; i++) {
+    const a = (i / 64) * TAU, x = 510 + 300 * Math.cos(a), yb = by + 175 * Math.sin(a);
+    const hump = Math.max(0, Math.cos(((x - 690) / 260) * Math.PI)) * (Math.sin(a) < 0 ? -70 : 0);
+    body.push([x, yb + hump]);
+  }
+  p.gradFill(body, FUR, FUR_DARK, -1.2, 0.3);
+  // skirt fringe (long belly hair) as a zig-zag band below the barrel
+  const skirt: P2[] = [];
+  for (let i = 0; i <= 26; i++) { const x = 250 + i * 20, y = by + 150 + (i % 2 ? 62 : 34) + (walk ? 6 * Math.sin(TAU * phase + i) : 0); skirt.push([x, y]); }
+  p.poly([[250, by + 110], ...skirt, [770, by + 110]], FUR_DARK, 0);
+  p.poly(body, null, 11);
+  // fur strokes
+  for (let i = 0; i < 26; i++) {
+    const x = 280 + (i * 173) % 470, y = by - 90 + ((i * 97) % 200);
+    p.stroke([[x, y], [x + 8, y + 34]], 5, FUR_LIT);
+  }
+  legs.filter((l) => !l.far).forEach(leg);
+  // head: down to the grass (graze), up and chewing (chew / stand / walk)
+  const hd = mode === "graze" ? 1 : 0;
+  const hx = 870 + 30 * hd, hy = by - 20 + 250 * hd + (walk ? 8 * Math.sin(2 * TAU * phase + 1) : 0);
+  // neck
+  p.poly([[660, by - 120], [hx - 30, hy - 70], [hx - 10, hy + 70], [700, by + 90]], FUR, 0);
+  // bell on a strap
+  p.stroke(curve([hx - 90, hy + 20], [hx - 70, hy + 90], [hx - 30, hy + 60]), 10, "#7a3b2a");
+  p.poly([[hx - 90, hy + 95], [hx - 62, hy + 95], [hx - 54, hy + 140], [hx - 98, hy + 140]], BELL, 7);
+  p.dot(hx - 76, hy + 146, 9, INK);
+  // head shape (long face, broad muzzle), slightly rotated when grazing
+  const rot = hd * 0.85;
+  const R = (q: P2): P2 => [hx + (q[0] - hx) * Math.cos(rot) - (q[1] - hy) * Math.sin(rot), hy + (q[0] - hx) * Math.sin(rot) + (q[1] - hy) * Math.cos(rot)];
+  const head = ell(hx + 40, hy, 105, 82, 40, 0.18, 0.04, 2).map(R);
+  // horns: out and up, curling forward
+  for (const [dx, far] of [[-10, true], [35, false]] as const) {
+    const b0 = R([hx + dx, hy - 62]);
+    const horn = [b0, R([hx + dx - 40, hy - 150]), R([hx + dx + 10, hy - 205])];
+    p.line(curve(horn[0], horn[1], horn[2]), far ? shade(HORN, 0.8) : HORN, 24, true);
+  }
+  p.gradFill(head, FUR, FUR_DARK, -1.2, 0.3);
+  p.poly(head, null, 10);
+  // white forehead patch
+  p.poly(ell(hx + 40, hy - 40, 34, 26, 20, 0.3, 0.2, 5).map(R), PATCH, 0);
+  // ear
+  p.poly(ell(hx - 40, hy - 30, 38, 18, 20, -0.5).map(R), FUR_DARK, 8);
+  // muzzle + jaw (chewing moves the jaw)
+  const jaw = 10 * Math.max(0, Math.sin(TAU * chew));
+  p.poly(ell(hx + 118, hy + 30 + jaw * 0.4, 52, 40, 28, 0.25).map(R), MUZZLE, 9);
+  p.dot(...R([hx + 140, hy + 22]), 7, INK);
+  if (mode === "chew" || mode === "graze") { // grass blades sticking out of the mouth
+    for (let k = 0; k < 5; k++) {
+      const a = R([hx + 150, hy + 52 + jaw]);
+      p.stroke([a, [a[0] + 26 + k * 9, a[1] + 12 - k * 11 + (k % 2) * 6]], 5, k % 2 ? "#8faa45" : "#a7b95a");
+    }
+  }
+  // eye: half-closed, deeply unimpressed
+  const [ex, ey] = R([hx + 62, hy - 6]);
+  p.ell(ex, ey, 17, 13, "#ffffff", 5);
+  p.dot(ex + 4, ey + 3, 7, INK);
+  const lid = 0.55 + 0.45 * blink; // eyelid covers 55 % (bored) .. 100 % (blink)
+  p.clip(ell(ex, ey, 17, 13, 24), () => p.poly([[ex - 20, ey - 15], [ex + 20, ey - 15], [ex + 20, ey - 13 + 26 * lid], [ex - 20, ey - 13 + 26 * lid]], FUR, 0));
+  p.stroke([[ex - 18, ey - 13 + 26 * lid], [ex + 18, ey - 13 + 26 * lid]], 5, INK);
+};
+
+// ---------------- ammonite, design 700 x 600, swims toward -x (shell behind, arms ahead) ----------------
+const SHELL = "#e9c99a", SHELL_D = "#b98a5c", STRIPE = "#9a5f3a", ARM = "#e7907f";
+export const ammonite = (p: Pen, t: number, seed = 0) => {
+  const cx = 430, cy = 300, R0 = 210;
+  // arms (tentacles) from the aperture on the left, waving
+  for (let k = 0; k < 9; k++) {
+    const y0 = cy + 40 + (k - 4) * 14, w = Math.sin(t * 3 + k * 0.8 + seed) * 22;
+    const a: P2 = [cx - 170, y0], m: P2 = [cx - 290, y0 + (k - 4) * 12 + w], b: P2 = [cx - 390 + (k % 3) * 20, y0 + (k - 4) * 26 - w];
+    p.line(curve(a, m, b), mix(ARM, "#c4624f", (k % 3) * 0.25), 14, true);
+  }
+  // hood + eye at the aperture
+  p.poly(ell(cx - 165, cy + 30, 70, 85, 30, 0.2), "#d97f6c", 9);
+  p.ell(cx - 185, cy - 5, 24, 24, "#ffffff", 6);
+  p.dot(cx - 192, cy - 2, 11, INK);
+  // the shell: a planispiral coil with ribs and growth stripes
+  p.poly(ell(cx, cy, R0, R0 * 0.97, 60), SHELL, 11);
+  const spiral = (r0: number, turns: number, w: number, col: string) => {
+    const pts: P2[] = [];
+    for (let i = 0; i <= 160; i++) { const a = (i / 160) * turns * TAU, r = r0 * Math.exp(-0.17 * a); pts.push([cx + r * Math.cos(a + 2.4), cy + r * Math.sin(a + 2.4) * 0.97]); }
+    p.stroke(pts, w, col);
+  };
+  for (let k = 0; k < 40; k++) { // ribs: short radial strokes that shrink inward along the coil
+    const a = k * 0.42, r1 = R0 * 0.98 * Math.exp(-0.17 * a), r2 = r1 * 0.66;
+    const ang = a + 2.4, rib = (r: number): P2 => [cx + r * Math.cos(ang), cy + r * Math.sin(ang) * 0.97];
+    p.stroke([rib(r1), rib(r2)], Math.max(2, 7 - k * 0.12), k % 3 ? SHELL_D : STRIPE);
+  }
+  spiral(R0 * 0.98, 3.2, 8, INK);
+  p.dot(cx, cy, 10, INK);
+  p.arc(cx, cy, R0 * 0.9, R0 * 0.88, 200, 300, 8, "rgba(255,255,255,0.45)"); // a soft painted highlight
+};
+
+// ---------------- fossil decal (512 x 512, transparent outside): the spiral pressed into stone ----------------
+export const fossilDecal = (p: Pen, rock = "#8b8580") => {
+  const cx = 256, cy = 256, R0 = 200, lit = shade(rock, 1.18), dk = shade(rock, 0.62);
+  p.poly(ell(cx, cy, R0 * 1.06, R0 * 1.02, 48, 0, 0.03, 4), mix(rock, "#cbbfa8", 0.25), 0); // a lighter matrix rim
+  p.poly(ell(cx, cy, R0, R0 * 0.97, 60), shade(rock, 0.92), 0);
+  for (let k = 0; k < 44; k++) {
+    const a = k * 0.4, r1 = R0 * 0.97 * Math.exp(-0.17 * a), r2 = r1 * 0.68, ang = a + 0.6;
+    const pt = (r: number): P2 => [cx + r * Math.cos(ang), cy + r * Math.sin(ang) * 0.97];
+    p.stroke([pt(r1), pt(r2)], Math.max(3, 9 - k * 0.15), k % 2 ? dk : lit); // ribs read as ridges: lit edge + shadow edge
+  }
+  const pts: P2[] = [];
+  for (let i = 0; i <= 180; i++) { const a = (i / 180) * 3.3 * TAU, r = R0 * 0.97 * Math.exp(-0.17 * a); pts.push([cx + r * Math.cos(a + 0.6), cy + r * Math.sin(a + 0.6) * 0.97]); }
+  p.stroke(pts, 10, shade(rock, 0.45));
+  p.stroke(pts.map(([x, y]) => [x - 3, y - 3] as P2), 3, lit);
+  p.dot(cx, cy, 12, shade(rock, 0.4));
+};
+
+/** a loose stone's top face (round, 512): rock colour with the spiral */
+export const stoneTop = (p: Pen) => {
+  p.poly(ell(256, 256, 250, 240, 48, 0, 0.05, 7), "#7d7772", 0);
+  for (let i = 0; i < 30; i++) p.dot(40 + ((i * 131) % 430), 40 + ((i * 197) % 430), 3 + (i % 4), i % 2 ? "#6a6460" : "#948d87");
+  p.g.save(); p.g.translate(256, 256); p.g.scale(0.78, 0.78); p.g.translate(-256, -256);
+  fossilDecal(p, "#7d7772");
+  p.g.restore();
+};
+
+// ---------------- mud patch + hoofprint (flat decals, 512 x 512) ----------------
+const lerpHex = (a: string, b: string, t: number) => mix(a, b, Math.max(0, Math.min(1, t)));
+export const mudPatch = (p: Pen, dry: number, print: number) => {
+  const wet = 1 - dry;
+  p.poly(ell(256, 256, 245, 200, 48, 0.1, 0.12, 3), lerpHex("#4a3424", "#8c6a48", dry), 0);
+  p.poly(ell(240, 250, 190, 150, 40, 0.1, 0.1, 6), lerpHex("#3a281b", "#7d5e40", dry), 0);
+  if (wet > 0.1) for (let k = 0; k < 5; k++) p.poly(ell(150 + k * 55, 210 + (k % 2) * 70, 26, 9, 16, 0.2), `rgba(190,205,230,${0.45 * wet})`, 0); // wet shine
+  if (print > 0) hoof(p, 262, 262, 1, dry, print);
+  if (dry > 0.55) { // cracks as it dries
+    const a = (dry - 0.55) / 0.45;
+    for (let k = 0; k < 9; k++) {
+      const x0 = 80 + (k * 53) % 350, y0 = 90 + (k * 89) % 320;
+      p.stroke([[x0, y0], [x0 + 30, y0 + 12], [x0 + 44, y0 + 40]], 3, `rgba(60,40,25,${0.8 * a})`);
+    }
+  }
+};
+/** cloven hoofprint (two toe pits) at (x, y), scale s; print 0..1 = how deep it has been pressed */
+const hoof = (p: Pen, x: number, y: number, s: number, dry: number, print: number) => {
+  const pit = lerpHex("#24170f", "#5e4630", dry), rim = lerpHex("#6a4a32", "#b08d66", dry);
+  for (const side of [-1, 1]) {
+    const toe = ell(x + side * 34 * s, y, 30 * s, 62 * s, 28, side * 0.12, 0.06, side + 3);
+    p.poly(toe.map(([px, py]) => [px + side * 4, py + 6] as P2), rim, 0);
+    p.g.globalAlpha = print; p.poly(toe, pit, 0); p.g.globalAlpha = 1;
+  }
+  p.poly(ell(x, y + 92 * s, 18 * s, 12 * s, 16), pit, 0); // dew-claw dents behind
+};
+
+// ---------------- underwater pieces ----------------
+export const kelp = (p: Pen, t: number, seed: number, col = "#3f8f5a") => { // 300 x 1000, rooted at the bottom centre
+  const pts: P2[] = [];
+  for (let i = 0; i <= 14; i++) { const y = 990 - i * 66, w = Math.sin(t * 1.4 + i * 0.45 + seed) * (6 + i * 3.2); pts.push([150 + w, y]); }
+  p.line(pts, col, 22, true);
+  for (let i = 2; i < 14; i += 2) {
+    const [x, y] = pts[i], s = i % 4 ? 1 : -1;
+    p.poly(ell(x + s * 46, y - 10, 50, 18, 18, s * -0.5), shade(col, i % 4 ? 1.1 : 0.9), 7);
+  }
+};
+export const bubble = (p: Pen) => { p.ell(64, 64, 52, 52, "rgba(220,245,255,0.35)", 7); p.arc(64, 64, 34, 34, 200, 260, 7, "rgba(255,255,255,0.8)"); };
+export const ray = (p: Pen) => { // soft light shaft (soft card), 128 x 1024
+  const g = p.g, gr = g.createLinearGradient(0, 0, 0, 1024);
+  gr.addColorStop(0, "rgba(220,250,255,0.42)"); gr.addColorStop(1, "rgba(220,250,255,0)");
+  g.fillStyle = gr; g.beginPath(); g.moveTo(44, 0); g.lineTo(84, 0); g.lineTo(128, 1024); g.lineTo(0, 1024); g.closePath(); g.fill();
+};
+export const dust = (p: Pen, t: number) => { // brushed-off dust puff, 256 x 256, soft
+  for (let k = 0; k < 7; k++) {
+    const a = k * 0.9, r = 30 + 70 * t;
+    p.ell(128 + Math.cos(a) * r, 150 + Math.sin(a) * r * 0.5 - 40 * t, 26 + 20 * t, 20 + 14 * t, `rgba(214,196,160,${0.75 * (1 - t)})`, 0);
+  }
+};

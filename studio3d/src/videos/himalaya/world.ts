@@ -1,0 +1,487 @@
+// Bhaag 1 world: one three.js scene with two far-apart places.
+//  LAND (around the origin): procedural Himalaya (red-ochre strata hills, grey rock, snow peaks to the -z side),
+//  a compact Mustang village (whitewash / mud-ochre flat-roofed houses, dark parapets, firewood on the roofs, dry
+//  stone walls, poplars, barley terraces), the dry high pasture with rocks, grass tufts, the layered boulder with the
+//  embedded spiral and the loose fossil stone.
+//  SEA (x = 5000): the ancient sea floor (sand ripples, rocks, sponges), teal fog and an "underwater" sky.
+// update(id, f, camera) poses everything for shot `id` at frame f (pure function of id + f).
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { staticFile } from "remotion";
+import { Batch, boxGeo, V, lam, quad, Kit, Ray, prop, setSight, inTheWay } from "./build";
+import { ctex, rng, stoneHD, cloudHD, jit } from "./paint";
+import { Pen } from "./toon";
+import { fossilDecal, stoneTop } from "./creatures";
+import { LIGHTS, LOOK, LightPreset } from "./lights";
+import { TONE, CHAR, twoTone, untone } from "./shade";
+import { NOINK } from "./ink";
+import { Pool, Actor, Fx, stage, AMMO, YAKG } from "./cast";
+import { FPS, SHOTS, camAt, ShotDef, FOS, ROCK, DECAL, SEA } from "./story";
+
+// ---------------- assets ----------------
+const KENNEY = ["rock_largeA", "rock_largeB", "rock_largeD", "rock_tallA", "rock_tallE", "rock_tallJ", "rock_smallA", "rock_smallC", "rock_smallFlatA",
+  "stone_largeB", "stone_tallB", "stone_smallA", "grass", "grass_large", "grass_leafs", "log_stack", "log_stackLarge", "tree_thin", "tree_tall", "tree_small", "plant_bushSmall"];
+let kitP: Promise<Kit> | null = null;
+export const loadKit = () => {
+  if (!kitP) {
+    const loader = new GLTFLoader();
+    kitP = Promise.all(KENNEY.map((n) => loader.loadAsync(staticFile(`himalaya/kenney/${n}.glb`)).then((g) => [n, g.scene] as const).catch(() => [n, null] as const)))
+      .then((list) => Object.fromEntries(list.filter((e) => e[1]).map(([n, s]) => [n, s!])) as Kit);
+  }
+  return kitP;
+};
+
+// ---------------- terrain ----------------
+const hash = (i: number, j: number) => { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return s - Math.floor(s); };
+const vnoise = (x: number, z: number) => {
+  const i = Math.floor(x), j = Math.floor(z), fx = x - i, fz = z - j, u = fx * fx * (3 - 2 * fx), v = fz * fz * (3 - 2 * fz);
+  const a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+};
+const fbm = (x: number, z: number, o = 5) => { let s = 0, a = 0.5, f = 1; for (let k = 0; k < o; k++) { s += a * vnoise(x * f + k * 17, z * f - k * 11); a *= 0.5; f *= 2.03; } return s / 0.97; };
+const ridged = (x: number, z: number) => { let s = 0, a = 0.5, f = 1; for (let k = 0; k < 5; k++) { s += a * (1 - Math.abs(2 * vnoise(x * f + 5, z * f + 9) - 1)) ** 2; a *= 0.5; f *= 2.1; } return s; };
+const sstep = (a: number, b: number, x: number) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+const C = [45, -12]; // centre of the flat play area (village + pasture)
+// the big snow peaks: all on the -z side (every land camera looks that way)
+const PEAKS: [number, number, number, number][] = [
+  [-500, -2900, 900, 650], [700, -3300, 1050, 700], [1900, -2600, 760, 560], [-1700, -2500, 820, 600], [150, -4300, 1250, 900],
+  [-3000, -3200, 950, 800], [3100, -3400, 980, 820], [-2600, -700, 560, 600], [2700, -600, 520, 560], [1600, 2600, 520, 700], [-1600, 2400, 480, 700],
+];
+export const height = (x: number, z: number) => {
+  const r = Math.hypot(x - C[0], z - C[1]);
+  let h = 0;
+  h += sstep(110, 190, r) * 0.6 * (fbm(x / 22, z / 22) - 0.45) * 6;                     // gentle undulation outside the play area
+  h += sstep(200, 900, r) * (25 + 150 * fbm(x / 260, z / 260));                         // red-ochre foothills
+  let pk = 0;
+  for (const [px, pz, ph, pw] of PEAKS) { const d = Math.hypot(x - px, z - pz); pk += ph * Math.exp(-((d / pw) ** 1.4)); }
+  h += pk * sstep(500, 1500, r);                                                        // (masked: their tails must not lift the valley floor)
+  h += sstep(1100, 2600, r) * 380 * ridged(x / 650, z / 650);                            // craggy ridges
+  return h;
+};
+const COL = {
+  khaki: new THREE.Color("#978f62"), ochre: [new THREE.Color("#b48d6a"), new THREE.Color("#a0735e"), new THREE.Color("#bfa07e"), new THREE.Color("#94806e")],
+  rock: new THREE.Color("#8f8a95"), rockD: new THREE.Color("#6f6a78"), snow: new THREE.Color("#f4f6fb"), snowS: new THREE.Color("#dfe7f6"),
+};
+const _sc = new THREE.Color();
+const terrainColor = (x: number, z: number, h: number, slope: number, out: THREE.Color) => {
+  const r = Math.hypot(x - C[0], z - C[1]);
+  out.copy(COL.khaki);
+  const sb = h / 28 + 2.2 * fbm(x / 180, z / 180), bi = Math.floor(sb);                // soft horizontal strata
+  _sc.copy(COL.ochre[bi & 3]).lerp(COL.ochre[(bi + 1) & 3], sstep(0.55, 1, sb - bi));
+  out.lerp(_sc, sstep(220, 420, r) * sstep(4, 30, h));
+  const rockK = sstep(260 + 140 * fbm(x / 200, z / 200), 420, h) * 0.85 + sstep(0.9, 1.4, slope) * sstep(120, 300, h) * 0.6;
+  out.lerp(slope > 1.1 ? COL.rockD : COL.rock, Math.min(1, rockK));
+  const snowLine = 480 + 160 * fbm(x / 240, z / 240);
+  const snowK = sstep(snowLine, snowLine + 60, h) * (1 - sstep(1.25, 1.9, slope));
+  out.lerp(slope > 0.8 ? COL.snowS : COL.snow, snowK);
+  return out;
+};
+/** polar terrain mesh around C: rings r0..r1 (quadratic spacing), vertex colours when `colors` */
+const terrainGeo = (r0: number, r1: number, nr: number, na: number, colors: boolean) => {
+  const pos: number[] = [], col: number[] = [], uv: number[] = [], idx: number[] = [], c = new THREE.Color();
+  for (let i = 0; i <= nr; i++) {
+    const r = r0 + (r1 - r0) * (i / nr) ** 2;
+    for (let j = 0; j < na; j++) {
+      const a = (j / na) * Math.PI * 2, x = C[0] + Math.cos(a) * r, z = C[1] + Math.sin(a) * r, h = height(x, z);
+      pos.push(x, h, z); uv.push(x / 9, z / 9);
+      if (colors) {
+        const e = 12, sx = (height(x + e, z) - height(x - e, z)) / (2 * e), sz = (height(x, z + e) - height(x, z - e)) / (2 * e);
+        terrainColor(x, z, h, Math.hypot(sx, sz), c); col.push(c.r, c.g, c.b);
+      }
+    }
+  }
+  for (let i = 0; i < nr; i++) for (let j = 0; j < na; j++) {
+    const a = i * na + j, b = i * na + ((j + 1) % na), cc = (i + 1) * na + ((j + 1) % na), d = (i + 1) * na + j;
+    idx.push(a, b, d, b, cc, d);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  if (colors) {
+    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  }
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+};
+
+// ---------------- painted textures ----------------
+const steppe = () => ctex("steppe", 1024, 1024, (g, r) => {
+  g.fillStyle = "#958f63"; g.fillRect(0, 0, 1024, 1024);
+  const blot = (x: number, y: number, rad: number, col: string, a: number) => {
+    for (const ox of [-1024, 0, 1024]) for (const oy of [-1024, 0, 1024]) {
+      const gr = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, rad);
+      gr.addColorStop(0, col.replace("A", String(a))); gr.addColorStop(1, col.replace("A", "0"));
+      g.fillStyle = gr; g.fillRect(x + ox - rad, y + oy - rad, rad * 2, rad * 2);
+    }
+  };
+  for (let i = 0; i < 40; i++) blot(r() * 1024, r() * 1024, 60 + r() * 160, r() < 0.5 ? "rgba(168,132,88,A)" : "rgba(120,128,70,A)", 0.35);
+  for (let i = 0; i < 2600; i++) { // dry grass strokes
+    const x = r() * 1024, y = r() * 1024, l = 6 + r() * 12, a = -Math.PI / 2 + (r() - 0.5) * 0.9;
+    g.strokeStyle = jit(r, r() < 0.5 ? "#b3a874" : "#7f7f4c", 0.12, 6, 0.2); g.lineWidth = 2; g.lineCap = "round";
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+  }
+  for (let i = 0; i < 260; i++) { g.fillStyle = jit(r, "#9a9087", 0.15); g.beginPath(); g.ellipse(r() * 1024, r() * 1024, 3 + r() * 5, 2 + r() * 3, r() * 3, 0, 7); g.fill(); }
+});
+const laneTex = () => ctex("lane", 512, 512, (g, r) => {
+  g.fillStyle = "#b79a72"; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 500; i++) { g.fillStyle = jit(r, "#9c8466", 0.2); g.beginPath(); g.ellipse(r() * 512, r() * 512, 3 + r() * 7, 2 + r() * 4, r() * 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 6; i++) { g.strokeStyle = "rgba(120,95,70,0.35)"; g.lineWidth = 10; g.beginPath(); const y = 60 + i * 80 + r() * 20; g.moveTo(0, y); g.bezierCurveTo(170, y + 18, 340, y - 18, 512, y); g.stroke(); }
+});
+const fieldTex = (key: string, a: string, b: string) => ctex(key, 512, 512, (g, r) => {
+  g.fillStyle = a; g.fillRect(0, 0, 512, 512);
+  for (let y = 0; y < 512; y += 16) { g.fillStyle = y % 32 ? b : a; g.fillRect(0, y, 512, 8); }
+  for (let i = 0; i < 1500; i++) { g.fillStyle = jit(r, b, 0.18); g.fillRect(r() * 512, r() * 512, 2, 6); }
+});
+const sandTex = () => ctex("sand", 1024, 1024, (g, r) => {
+  g.fillStyle = "#d9c79a"; g.fillRect(0, 0, 1024, 1024);
+  for (let y = 0; y < 1024; y += 22) {
+    g.strokeStyle = "rgba(160,140,100,0.45)"; g.lineWidth = 5; g.beginPath();
+    for (let x = 0; x <= 1024; x += 16) { const yy = y + 7 * Math.sin(x / 70 + y) + 4 * Math.sin(x / 23); if (x) g.lineTo(x, yy); else g.moveTo(x, yy); }
+    g.stroke();
+  }
+  for (let i = 0; i < 300; i++) { g.fillStyle = jit(r, "#efe2bf", 0.1); g.beginPath(); g.arc(r() * 1024, r() * 1024, 2 + r() * 3, 0, 7); g.fill(); }
+});
+/** Mustang facade: whitewash / mud plaster, stone plinth, small windows in black trapezoid surrounds, beam ends */
+const mFacade = (key: string, wm: number, hm: number, wall: string, door: boolean, floors: number) => {
+  const PX = Math.min(72, 2048 / Math.max(wm, hm)), W = Math.round(wm * PX), H = Math.round(hm * PX), m = (v: number) => v * PX;
+  return ctex("mfac" + key, W, H, (g, r) => {
+    g.fillStyle = wall; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < Math.round(wm * hm) + 8; i++) { // plaster blotches + rain streaks
+      const x = r() * W, y = r() * H, rad = m(0.3 + r() * 1.2), gr = g.createRadialGradient(x, y, 0, x, y, rad), dark = r() < 0.5;
+      gr.addColorStop(0, dark ? "rgba(120,95,70,0.12)" : "rgba(255,255,255,0.12)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+    }
+    for (let i = 0; i < wm * 1.5; i++) { const x = r() * W; g.fillStyle = "rgba(110,85,60,0.1)"; g.fillRect(x, 0, m(0.08 + r() * 0.1), m(0.6 + r() * 1.2)); }
+    // stone plinth (0.8 m)
+    const ph = m(0.8);
+    for (let y = H - ph, row = 0; y < H; y += m(0.2), row++) for (let x = -(row % 2) * m(0.2); x < W; x += m(0.32 + r() * 0.18)) {
+      g.fillStyle = jit(r, "#a59a8c", 0.14); g.beginPath(); g.ellipse(x + m(0.17), y + m(0.1), m(0.17), m(0.085), 0, 0, 7); g.fill();
+    }
+    // dark top band under the parapet
+    g.fillStyle = "#5a3d32"; g.fillRect(0, 0, W, m(0.35));
+    for (let x = m(0.25); x < W; x += m(0.55)) { g.fillStyle = "#7a5a40"; g.beginPath(); g.arc(x, m(0.5), m(0.08), 0, 7); g.fill(); } // beam ends
+    const win = (cx: number, cy: number, w: number, h: number) => {
+      const sw = m(0.22);
+      g.fillStyle = "#1f1a1c"; g.beginPath(); // trapezoid surround, wider at the bottom
+      g.moveTo(cx - w / 2 - sw * 0.6, cy - h / 2 - sw * 0.5); g.lineTo(cx + w / 2 + sw * 0.6, cy - h / 2 - sw * 0.5);
+      g.lineTo(cx + w / 2 + sw * 1.2, cy + h / 2 + sw * 0.4); g.lineTo(cx - w / 2 - sw * 1.2, cy + h / 2 + sw * 0.4); g.closePath(); g.fill();
+      g.fillStyle = "#7a4e30"; g.fillRect(cx - w / 2, cy - h / 2, w, h);
+      g.fillStyle = "#2e2a30"; g.fillRect(cx - w / 2 + m(0.06), cy - h / 2 + m(0.06), w - m(0.12), h - m(0.12));
+      g.strokeStyle = "#7a4e30"; g.lineWidth = m(0.05); g.beginPath(); g.moveTo(cx, cy - h / 2); g.lineTo(cx, cy + h / 2); g.moveTo(cx - w / 2, cy); g.lineTo(cx + w / 2, cy); g.stroke();
+      g.fillStyle = "#8a5a36"; g.fillRect(cx - w / 2 - sw, cy - h / 2 - sw * 0.9, w + sw * 2, m(0.1)); // lintel
+    };
+    const n = Math.max(1, Math.floor(wm / 2.4)), fh = hm / floors;
+    for (let fl = 0; fl < floors; fl++) for (let i = 0; i < n; i++) {
+      const cx = ((i + 0.5) / n) * W, cy = H - m(fh * fl + fh * 0.55);
+      if (door && fl === 0 && i === Math.floor(n / 2)) {
+        const dw = m(1.0), dh = m(1.9), y1 = H - m(0.1);
+        g.fillStyle = "#1f1a1c"; g.beginPath(); g.moveTo(cx - dw / 2 - m(0.15), y1 - dh - m(0.15)); g.lineTo(cx + dw / 2 + m(0.15), y1 - dh - m(0.15)); g.lineTo(cx + dw / 2 + m(0.3), y1); g.lineTo(cx - dw / 2 - m(0.3), y1); g.fill();
+        g.fillStyle = "#8a5232"; g.fillRect(cx - dw / 2, y1 - dh, dw, dh);
+        g.strokeStyle = "#5e3520"; g.lineWidth = m(0.04); for (let k = 1; k < 4; k++) { g.beginPath(); g.moveTo(cx - dw / 2 + (k * dw) / 4, y1 - dh); g.lineTo(cx - dw / 2 + (k * dw) / 4, y1); g.stroke(); }
+        g.fillStyle = "#d9b25a"; g.beginPath(); g.arc(cx + dw * 0.3, y1 - dh * 0.5, m(0.05), 0, 7); g.fill();
+        continue;
+      }
+      win(cx, cy, m(0.7), m(0.8));
+    }
+  });
+};
+
+/** fine rock grain (multiplies the strata colours): speckles, pits and faint bedding lines */
+const grainTex = () => ctex("rockGrain", 512, 512, (g, r) => {
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 2200; i++) { const v = 200 + Math.floor(r() * 55); g.fillStyle = `rgb(${v},${v - 4},${v - 10})`; g.fillRect(r() * 512, r() * 512, 2 + r() * 4, 2 + r() * 3); }
+  for (let i = 0; i < 14; i++) { g.strokeStyle = "rgba(120,100,80,0.25)"; g.lineWidth = 2 + r() * 3; const y = r() * 512; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(170, y + 8, 340, y - 8, 512, y + r() * 6); g.stroke(); }
+  for (let i = 0; i < 60; i++) { g.fillStyle = "rgba(90,75,60,0.35)"; g.beginPath(); g.arc(r() * 512, r() * 512, 1.5 + r() * 3, 0, 7); g.fill(); }
+});
+const discTex = () => ctex("sunDisc", 128, 128, (g) => {
+  const gr = g.createRadialGradient(64, 64, 58, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+});
+
+/** every lens position of the film looking at its subject (props there are left out) */
+const sightLines = (): Ray[] => {
+  const out: Ray[] = [];
+  for (const s of SHOTS) for (let f = s.a - 8; f < s.b + 8; f += 3) {
+    const c = camAt(s.id, Math.max(0, f)), o = V(...c.pos), look = V(...c.look);
+    const fw = look.clone().sub(o), len = Math.min(fw.length(), 60);
+    fw.normalize();
+    const rt = fw.clone().cross(V(0, 1, 0)).normalize(), up = rt.clone().cross(fw);
+    const ty = Math.tan((c.fov * Math.PI) / 360), tx = ty * (9 / 16);
+    for (const [sx, sy] of [[0, 0], [-0.6, 0], [0.6, 0], [0, 0.6], [0, -0.4]])
+      out.push({ o, d: fw.clone().addScaledVector(rt, sx * tx).addScaledVector(up, sy * ty), len, core: sx === 0 && sy === 0 });
+  }
+  return out;
+};
+
+// sea look
+const SEA_SKY = { c: ["#16586e", "#1e7590", "#2b93ad", "#4fb6c8", "#8fdde0"], e: [0, 6, 18, 40, 80] };
+const SEA_FOG = "#2a8aa0";
+
+export class World {
+  root = new THREE.Group();
+  land = new THREE.Group();
+  sea = new THREE.Group();
+  private pool = new Pool();
+  private actors: Record<string, Actor[]> = { body: [], yak: [], lit: [] };
+  private fxs: Fx[] = [];
+  private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
+  private sky: THREE.Mesh; private skyMat: THREE.ShaderMaterial;
+  private fog = new THREE.Fog("#bccbec", 25, 420);
+  private sunCache = new Map<number, THREE.Vector3>();
+  private clouds: THREE.Mesh[] = [];
+  private frustum = new THREE.Frustum();
+  private m4 = new THREE.Matrix4(); private v = new THREE.Vector3(); private sph = new THREE.Sphere();
+
+  constructor(kit: Kit) {
+    const R = this.root;
+    R.add(this.land, this.sea);
+    // ---- sky + light ----
+    this.skyMat = new THREE.ShaderMaterial({
+      uniforms: { c0: { value: new THREE.Color() }, c1: { value: new THREE.Color() }, c2: { value: new THREE.Color() },
+        c3: { value: new THREE.Color() }, c4: { value: new THREE.Color() }, e: { value: new THREE.Vector4() } },
+      vertexShader: "varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader: `uniform vec3 c0, c1, c2, c3, c4; uniform vec4 e; varying vec3 vP;
+        void main(){ float el = asin(clamp(normalize(vP).y, -1.0, 1.0));
+          vec3 c = mix(c0, c1, smoothstep(0.0, e.x, el));
+          c = mix(c, c2, smoothstep(e.x, e.y, el));
+          c = mix(c, c3, smoothstep(e.y, e.z, el));
+          c = mix(c, c4, smoothstep(e.z, e.w, el));
+          gl_FragColor = vec4(c, 1.0); }`,
+      side: THREE.BackSide, depthWrite: false, fog: false,
+    });
+    this.sky = new THREE.Mesh(new THREE.SphereGeometry(7500, 48, 24), this.skyMat);
+    this.sky.renderOrder = -1; this.sky.frustumCulled = false; this.sky.layers.set(NOINK);
+    R.add(this.sky);
+    void discTex;
+    this.hemi = new THREE.HemisphereLight("#cfe6ff", "#6c5c8c", 1.1);
+    this.sun = new THREE.DirectionalLight("#fff0d6", 2.6);
+    this.sun.castShadow = true;
+    this.sun.shadow.mapSize.set(4096, 4096);
+    R.add(this.hemi, this.sun, this.sun.target);
+    for (let i = 0; i < 10; i++) { // big clouds hanging over the far ranges
+      const a = -Math.PI / 2 + (i / 9 - 0.5) * 2.6, d = 5200 + (i % 3) * 500;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: cloudHD(i % 4, LOOK.day.cloud), color: new THREE.Color(1.08, 1.08, 1.08), transparent: true, depthWrite: false, fog: false }));
+      const w = 1300 + (i % 4) * 300;
+      m.position.set(C[0] + Math.cos(a) * d, 1500 + (i % 4) * 350, C[1] + Math.sin(a) * d); m.scale.set(w, w / 2, 1);
+      m.layers.set(NOINK); m.renderOrder = -0.8;
+      this.clouds.push(m); R.add(m);
+    }
+    setSight(sightLines());
+    this.buildLand(kit);
+    this.buildSea(kit);
+    setSight([]);
+  }
+
+  private buildLand(kit: Kit) {
+    const L = this.land, b = new Batch(), r = rng(7);
+    // terrain: textured near disc + vertex-coloured mountains, sharing the height function (seamless at r = 200)
+    const near = new THREE.Mesh(terrainGeo(0, 200, 60, 240, false), lam("steppe", () => ({ map: steppe() })));
+    const farMat = twoTone(new THREE.MeshLambertMaterial({ vertexColors: true }));
+    const far = new THREE.Mesh(terrainGeo(200, 6000, 230, 560, true), farMat);
+    for (const m of [near, far]) { m.receiveShadow = true; m.castShadow = false; m.matrixAutoUpdate = false; L.add(m); }
+    // lane through the village to the pasture, barley terraces
+    const flat = (x0: number, x1: number, z0: number, z1: number, mat: THREE.Material, y = 0.02, tile = 4) =>
+      b.add(quad(V(x0, y, z1), V(x1, y, z1), V(x1, y, z0), V(x0, y, z0), (x1 - x0) / tile, (z1 - z0) / tile), mat);
+    flat(-12, 70, -0.4, 2.8, lam("lane", () => ({ map: laneTex() })));
+    const barley = lam("barley", () => ({ map: fieldTex("barley", "#b9b45a", "#9fa04a") })), barley2 = lam("barley2", () => ({ map: fieldTex("barley2", "#7fa04a", "#6c8f3c") }));
+    for (let i = 0; i < 9; i++) {
+      const x0 = -60 + (i % 3) * 16, z0 = 8 + Math.floor(i / 3) * 12;
+      flat(x0, x0 + 14.5, z0, z0 + 10.5, i % 2 ? barley : barley2, 0.03, 6);
+      b.add(boxGeo(V(x0 - 0.3, 0, z0 - 0.3), V(x0 + 14.8, 0.45, z0)), lam("dryStone", () => ({ map: stoneHD("dryStone", ["#a99d8c", "#9c907f", "#b3a796", "#958977"], "#6f6557") })));
+    }
+    const stoneM = lam("dryStone", () => ({ map: stoneHD("dryStone") }));
+    // dry stone walls along the lane (back side) with gaps
+    for (let x = -10; x < 58; x += 7) if (hash(x, 3) > 0.25) b.add(boxGeo(V(x, 0, -2.6), V(x + 5.2 + hash(x, 4), 1.0 + 0.2 * hash(x, 5), -2.0), 1.2), stoneM);
+    // ---- village: compact cluster of flat-roofed houses ----
+    const walls = ["#eee6d6", "#e9dfcb", "#d6b38a", "#c9a27a", "#efe9de"];
+    const mh = (x: number, z: number, w: number, d: number, h: number, si: number, floors = 1, door = true, force = false) => {
+      if (!force && inTheWay(x - w / 2 - 0.5, x + w / 2 + 0.5, 0, h + 1.5, z - d / 2 - 0.5, z + d / 2 + 0.5)) return;
+      const wall = walls[si % walls.length];
+      const front = lam(`mf${si}_${w}_${h}_${floors}_${door}`, () => ({ map: mFacade(`f${si}_${w}_${h}_${floors}_${door}`, w, h, wall, door, floors) }));
+      const side = lam(`ms${si}_${d}_${h}_${floors}`, () => ({ map: mFacade(`s${si}_${d}_${h}_${floors}`, d, h, wall, false, floors) }));
+      const hw = w / 2, hd = d / 2, m = new THREE.Matrix4().makeTranslation(x, 0, z);
+      b.add(quad(V(-hw, 0, hd), V(hw, 0, hd), V(hw, h, hd), V(-hw, h, hd)), front, m);
+      b.add(quad(V(hw, 0, -hd), V(-hw, 0, -hd), V(-hw, h, -hd), V(hw, h, -hd)), side, m);
+      b.add(quad(V(-hw, 0, -hd), V(-hw, 0, hd), V(-hw, h, hd), V(-hw, h, -hd)), side, m);
+      b.add(quad(V(hw, 0, hd), V(hw, 0, -hd), V(hw, h, -hd), V(hw, h, hd)), side, m);
+      const roof = lam("mudRoof", () => ({ color: "#8f7b64" })), par = lam("parapet", () => ({ color: "#4e352d" }));
+      b.add(boxGeo(V(x - hw, h - 0.05, z - hd), V(x + hw, h + 0.05, z + hd)), roof);
+      for (const [x0, z0, x1, z1] of [[-hw - 0.08, hd - 0.3, hw + 0.08, hd + 0.08], [-hw - 0.08, -hd - 0.08, hw + 0.08, -hd + 0.3],
+        [-hw - 0.08, -hd, -hw + 0.3, hd], [hw - 0.3, -hd, hw + 0.08, hd]]) b.add(boxGeo(V(x + x0, h, z + z0), V(x + x1, h + 0.45, z + z1)), par);
+      // firewood stacked along the parapet (Mustang roofs) + a small water-spout beam
+      const nLog = Math.max(1, Math.floor(w / 2.2));
+      for (let k = 0; k < nLog; k++) prop(b, kit, k % 2 ? "log_stack" : "log_stackLarge", x - hw + 1 + k * ((w - 2) / Math.max(1, nLog - 1 || 1)), h + 0.45, z - hd + 0.55, 0.6 + 0.2 * hash(x + k, z), 0);
+    };
+    // Tenzin's house (left of his door shot)
+    mh(-3.4, -6.5, 6.2, 6, 4.4, 0, 1, true, true);
+    const spots: [number, number, number, number, number, number][] = [
+      // x, z, w, d, h, floors
+      [6.5, -14, 7, 6, 4.2, 1], [-10, -15, 8, 7, 6.6, 2], [14.5, -12.5, 6, 6, 3.9, 1], [22, -15, 7, 6, 5.8, 2], [-2, -20, 7, 7, 6.4, 2],
+      [30, -12, 6, 6, 3.8, 1], [12, -24, 8, 7, 6.4, 2], [-15, -25, 7, 6, 4.2, 1], [4, -31, 9, 7, 7.0, 2], [24, -27, 6, 6, 4.4, 1],
+      [-8, -34, 7, 6, 4.4, 1], [36, -22, 6, 6, 4.0, 1], [16, -36, 7, 7, 5.6, 2], [-20, -10, 6, 6, 4.0, 1], [-14, -4, 5, 5, 3.6, 1],
+      [40, -9, 5, 5, 3.6, 1], [-24, -32, 7, 6, 5.6, 2], [30, -36, 7, 6, 4.4, 1],
+    ];
+    spots.forEach(([x, z, w, d, h, fl], i) => mh(x, z, w, d, h, i + 1, fl, true));
+    // poplars + willows around the village, a few bushes
+    for (const [x, z, h, n] of [[-18, 2, 9, "tree_thin"], [-22, -1, 8, "tree_thin"], [33, -3, 9.5, "tree_thin"], [38, -5, 8, "tree_tall"], [-30, -18, 9, "tree_thin"],
+      [46, -30, 8.5, "tree_thin"], [-28, 6, 6, "tree_small"], [9, -42, 9, "tree_thin"], [-6, 5, 5, "tree_small"]] as [number, number, number, string][]) prop(b, kit, n, x, 0, z, h, hash(x, z) * 6);
+    // ---- pasture: rocks, boulders, grass tufts ----
+    const P = [80, -22];
+    for (let i = 0; i < 520; i++) {
+      const a = r() * Math.PI * 2, d = 2 + Math.sqrt(r()) * 70, x = P[0] + Math.cos(a) * d, z = P[1] + Math.sin(a) * d;
+      if (Math.hypot(x - FOS[0], z - FOS[2]) < 0.6) continue;
+      if (Math.hypot(x - 92.15, z + 13.85) < 1.3) continue; // mud patch clear
+      prop(b, kit, r() < 0.6 ? "grass" : r() < 0.5 ? "grass_large" : "grass_leafs", x, 0, z, 0.22 + r() * 0.25, r() * 6);
+    }
+    for (let i = 0; i < 70; i++) {
+      const a = r() * Math.PI * 2, d = 3 + Math.sqrt(r()) * 80, x = P[0] + Math.cos(a) * d, z = P[1] + Math.sin(a) * d;
+      if (Math.hypot(x - FOS[0], z - FOS[2]) < 1.2 || Math.hypot(x - 92.15, z + 13.85) < 1.6) continue;
+      prop(b, kit, ["rock_smallA", "rock_smallC", "rock_smallFlatA", "stone_smallA"][i % 4], x, 0, z, 0.15 + r() * 0.35, r() * 6);
+    }
+    for (const [x, z, h, n] of [[58, -44, 4.5, "rock_tallA"], [104, -40, 3.5, "rock_largeB"], [112, -16, 2.8, "rock_largeD"], [48, -20, 3.2, "rock_tallE"],
+      [96, -58, 6, "rock_tallJ"], [70, -62, 5, "rock_largeA"], [122, -48, 5.5, "stone_tallB"], [60, -8, 1.6, "rock_largeD"], [88, -36, 1.4, "stone_largeB"],
+      [74, -27, 0.7, "rock_largeB"], [86, -30, 0.9, "rock_largeA"]] as [number, number, number, string][]) prop(b, kit, n, x, 0, z, h, hash(x, z) * 6);
+    // grass around the village lanes too (lighter)
+    for (let i = 0; i < 160; i++) { const x = -40 + r() * 110, z = -45 + r() * 50; if (Math.abs(z - 1.2) < 2.2) continue; prop(b, kit, "grass", x, 0, z, 0.2 + r() * 0.2, r() * 6); }
+    // ---- the layered boulder (sedimentary strata) with the embedded spiral on its front face ----
+    const strata = ["#b8a184", "#a58c74", "#c7b293", "#94806d", "#b39c80", "#a8957c"];
+    const layers: [number, number, number, number][] = [[0, 0.55, 0.25, -0.35], [0.55, 1.15, -0.15, -0.25], [1.15, 1.95, 0.0, 0.0], [1.95, 2.5, 0.2, -0.3], [2.5, 3.0, -0.2, -0.55]];
+    layers.forEach(([y0, y1, dx, dz], i) => b.add(boxGeo(V(ROCK[0] - 2.1 + dx, y0, ROCK[2] - 2.3), V(ROCK[0] + 2.1 + dx - (i % 2) * 0.2, y1, DECAL[2] + dz), 1.5),
+      lam("strata" + i, () => ({ color: strata[i], map: grainTex() }))));
+    b.build(L);
+    const decal = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), twoTone(new THREE.MeshLambertMaterial({ map: ctex("fossilDecal", 512, 512, (g) => fossilDecal(new Pen(g), "#c7b293")), alphaTest: 0.5 })));
+    decal.position.set(DECAL[0], DECAL[1], DECAL[2] + 0.006); decal.receiveShadow = true;
+    L.add(decal);
+    // the loose fossil stone: flat slab, spiral on its top cap
+    const sm = lam("fossilStone", () => ({ color: "#7d7772" }));
+    const top = twoTone(new THREE.MeshLambertMaterial({ map: ctex("stoneTop", 512, 512, (g) => stoneTop(new Pen(g))) }));
+    const slab = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.23, 0.17, 20), [sm, top, sm]);
+    slab.scale.set(1, 1, 0.92); slab.position.set(FOS[0], 0.085, FOS[2]); slab.rotation.y = 0.4; slab.castShadow = true; slab.receiveShadow = true;
+    L.add(slab);
+  }
+
+  private buildSea(kit: Kit) {
+    const S = this.sea, b = new Batch(), r = rng(19), [sx, , sz] = SEA;
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(140, 64).rotateX(-Math.PI / 2), lam("sand", () => ({ map: (() => { const t = sandTex(); t.repeat.set(30, 30); return t; })() })));
+    floor.position.set(sx, 0, sz); floor.receiveShadow = true; S.add(floor);
+    for (let i = 0; i < 40; i++) {
+      const a = r() * Math.PI * 2, d = 4 + Math.sqrt(r()) * 45, x = sx + Math.cos(a) * d, z = sz - 6 + Math.sin(a) * d;
+      prop(b, kit, ["rock_largeA", "rock_largeB", "rock_smallA", "rock_largeD", "rock_smallC"][i % 5], x, 0, z, 0.4 + r() * 2.2, r() * 6);
+    }
+    // sponges + soft corals: plain shapes in warm colours
+    const cols = ["#e07a5f", "#f2cc8f", "#d98aa8", "#e9a35a", "#c9706a"];
+    for (let i = 0; i < 46; i++) {
+      const a = r() * Math.PI * 2, d = 3 + Math.sqrt(r()) * 30, x = sx + Math.cos(a) * d, z = sz - 8 + Math.sin(a) * d;
+      const mat = lam("sponge" + (i % 5), () => ({ color: cols[i % 5] }));
+      if (inTheWay(x - 0.6, x + 0.6, 0, 1.6, z - 0.6, z + 0.6, true)) continue;
+      const n = 1 + (i % 3), rr = 0.22 + r() * 0.3;
+      for (let k = 0; k < n; k++) b.add(new THREE.SphereGeometry(rr * (1 - k * 0.2), 14, 10), mat, new THREE.Matrix4().makeScale(1, 0.8, 1).setPosition(x + (k ? (r() - 0.5) * 0.6 : 0), rr * 0.5 + k * rr * 0.6, z + (k ? (r() - 0.5) * 0.6 : 0)));
+    }
+    b.build(S);
+  }
+
+  /** camera-relative sun, frozen per shot */
+  private shotSun(id: number, s: ShotDef, L: LightPreset) {
+    let v = this.sunCache.get(id);
+    if (v) return v;
+    let fx = 0, fz = 0;
+    for (let f = s.a; f < s.b; f += 3) {
+      const c = camAt(id, f), x = c.look[0] - c.pos[0], z = c.look[2] - c.pos[2], n = Math.hypot(x, z) || 1;
+      fx += x / n; fz += z / n;
+    }
+    const n = Math.hypot(fx, fz) || 1; fx /= n; fz /= n;
+    const az = THREE.MathUtils.degToRad(s.place === "sea" ? 20 : id === 1 || id === 12 ? 140 : id === 5 ? 120 : L.az), el = THREE.MathUtils.degToRad(s.place === "sea" ? 70 : L.el);
+    const hx = fx * Math.cos(az) - fz * Math.sin(az), hz = fz * Math.cos(az) + fx * Math.sin(az);
+    v = new THREE.Vector3(hx * Math.cos(el), Math.sin(el), hz * Math.cos(el)).normalize();
+    this.sunCache.set(id, v);
+    return v;
+  }
+
+  private actor(kind: string, i: number) {
+    const list = this.actors[kind];
+    while (list.length <= i) list.push(new Actor(this.root, kind === "body" ? undefined : kind === "yak" ? YAKG : AMMO));
+    return list[i];
+  }
+  private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }
+
+  update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
+    const s = SHOTS[id - 1], L = LIGHTS[s.light], isSea = s.place === "sea";
+    this.land.visible = !isSea; this.sea.visible = isSea;
+    // ---- camera ----
+    const c = camAt(id, f);
+    cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
+    cam.fov = c.fov; cam.near = 0.12; cam.far = 9500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    const focus = V(...c.look), dist = cam.position.distanceTo(focus);
+    cam.layers.enable(NOINK);
+    // ---- light rig ----
+    const K = LOOK[s.light], sunDir = this.shotSun(id, s, L);
+    this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
+    this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI;
+    const Rr = THREE.MathUtils.clamp(dist * 1.15 + 7, 10, 95);
+    const sf = s.place === "aerial" ? V(70, 0, -28) : focus; // aerial: keep the shadow box on the valley floor
+    this.sun.position.copy(sf).addScaledVector(sunDir, 220); this.sun.target.position.copy(sf);
+    const sc = this.sun.shadow.camera;
+    sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 20; sc.far = 480; sc.updateProjectionMatrix();
+    this.sun.shadow.bias = L.bias; this.sun.shadow.normalBias = L.normalBias * (Rr / 12);
+    if (isSea) { TONE.uLitCol.value.set(1.05, 1.42, 1.5); TONE.uShadeCol.value.set(0.16, 0.34, 0.44); TONE.uShadeLift.value.set(0.04, 0.1, 0.14); }
+    else { TONE.uLitCol.value.set(...L.lit); TONE.uShadeCol.value.set(...L.shade); TONE.uShadeLift.value.set(...L.lift); }
+    TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...K.bounce); TONE.uSat.value = K.sat;
+    CHAR.uCharTint.value.set(...(isSea ? [0.9, 1.02, 1.05] as [number, number, number] : L.charTint)); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad;
+    CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
+    // ---- sky, fog ----
+    const su = this.skyMat.uniforms, sky = isSea ? SEA_SKY : { c: ["#c3d6ee", "#a4c4ec", "#6d9fe0", "#4a86d6", "#2f6cc6"], e: [0, 3, 10, 22, 50] };
+    sky.c.forEach((h, i) => untone(h, su["c" + i].value));
+    const e = sky.e.map((deg) => THREE.MathUtils.degToRad(deg));
+    su.e.value.set(e[1], e[2], e[3], e[4]);
+    this.sky.position.copy(cam.position);
+    if (isSea) { untone(SEA_FOG, this.fog.color); this.fog.near = 2; this.fog.far = 42; }
+    else { untone("#c3d6ee", this.fog.color); this.fog.near = 300; this.fog.far = 7500; }
+    scene.fog = this.fog; scene.background = null;
+    for (const m of this.clouds) { m.visible = !isSea; m.lookAt(cam.position.x, m.position.y, cam.position.z); }
+    // ---- cast + effects ----
+    const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
+    const st = stage(id, f, { pos: cam.position, right });
+    this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    const count: Record<string, number> = { body: 0, yak: 0, lit: 0 };
+    const used: Actor[] = [];
+    for (const p of st.places) {
+      const kind = p.geo ?? "body", sc2 = p.scale ?? 1;
+      if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(p.x, p.y + 1.1 * sc2, p.z), 4))) continue;
+      const a = this.actor(kind, count[kind]++);
+      const [w, h, k] = p.size;
+      a.r = this.pool.req(p.key, w, h, k, p.draw);
+      a.mesh.visible = true;
+      a.mesh.position.set(p.x, p.y, p.z);
+      a.mesh.rotation.set(0, p.yaw ?? Math.atan2(cam.position.x - p.x, cam.position.z - p.z), p.roll ?? 0);
+      if (kind === "lit") { // free-floating card (ammonites): faces the camera fully
+        a.mesh.quaternion.copy(cam.quaternion);
+        const [dw, dh] = p.dims ?? [1, 1];
+        a.mesh.scale.set(p.mirror ? -dw : dw, dh, 1);
+      } else a.mesh.scale.set(p.mirror ? -sc2 : sc2, sc2, sc2);
+      a.mesh.castShadow = false;
+      used.push(a);
+    }
+    for (const kind of Object.keys(this.actors)) for (let i = count[kind]; i < this.actors[kind].length; i++) this.actors[kind][i].mesh.visible = false;
+    let fi = 0;
+    const fused: Fx[] = [];
+    for (const p of st.fx) {
+      if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(p.x, p.y, p.z), Math.max(p.w, p.h)))) continue;
+      const e2 = this.fx(fi++);
+      e2.r = this.pool.req(p.key, p.cw, p.ch, 1, p.draw);
+      e2.use(!!p.soft);
+      e2.mesh.visible = true;
+      e2.mesh.position.set(p.x, p.y, p.z);
+      if (p.flat) e2.mesh.rotation.set(-Math.PI / 2, 0, p.rot ?? 0);
+      else if (p.up) e2.mesh.rotation.set(0, p.yaw ?? Math.atan2(cam.position.x - p.x, cam.position.z - p.z), p.rot ?? 0);
+      else { e2.mesh.quaternion.copy(cam.quaternion); e2.mesh.rotateZ(p.rot ?? 0); }
+      e2.mesh.scale.set(p.w, p.h, 1);
+      fused.push(e2);
+    }
+    for (let i = fi; i < this.fxs.length; i++) this.fxs[i].mesh.visible = false;
+    this.pool.flush();
+    for (const a of used) a.bind();
+    for (const e3 of fused) e3.bind();
+    return focus;
+  }
+}
+void FPS;
