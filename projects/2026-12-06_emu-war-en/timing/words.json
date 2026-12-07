@@ -1,0 +1,956 @@
+[
+ {
+  "word": "Australia",
+  "start": 0.0,
+  "end": 0.62,
+  "p": 0.99
+ },
+ {
+  "word": "sends",
+  "start": 0.62,
+  "end": 1.02,
+  "p": 0.98
+ },
+ {
+  "word": "soldiers",
+  "start": 1.02,
+  "end": 1.44,
+  "p": 1.0
+ },
+ {
+  "word": "with",
+  "start": 1.44,
+  "end": 1.72,
+  "p": 1.0
+ },
+ {
+  "word": "machine",
+  "start": 1.72,
+  "end": 2.16,
+  "p": 1.0
+ },
+ {
+  "word": "guns",
+  "start": 2.16,
+  "end": 2.52,
+  "p": 0.99
+ },
+ {
+  "word": "to",
+  "start": 2.52,
+  "end": 2.72,
+  "p": 1.0
+ },
+ {
+  "word": "fight",
+  "start": 2.72,
+  "end": 3.0,
+  "p": 1.0
+ },
+ {
+  "word": "birds.",
+  "start": 3.0,
+  "end": 3.62,
+  "p": 0.99
+ },
+ {
+  "word": "And",
+  "start": 4.22,
+  "end": 4.86,
+  "p": 0.98
+ },
+ {
+  "word": "the",
+  "start": 4.86,
+  "end": 5.0,
+  "p": 1.0
+ },
+ {
+  "word": "birds",
+  "start": 5.0,
+  "end": 5.4,
+  "p": 1.0
+ },
+ {
+  "word": "win!",
+  "start": 5.4,
+  "end": 5.82,
+  "p": 0.99
+ },
+ {
+  "word": "1932.",
+  "start": 6.88,
+  "end": 7.52,
+  "p": 0.96
+ },
+ {
+  "word": "Western",
+  "start": 7.84,
+  "end": 8.2,
+  "p": 1.0
+ },
+ {
+  "word": "Australia.",
+  "start": 8.2,
+  "end": 8.74,
+  "p": 1.0
+ },
+ {
+  "word": "Around",
+  "start": 9.26,
+  "end": 9.46,
+  "p": 1.0
+ },
+ {
+  "word": "20",
+  "start": 9.46,
+  "end": 9.8,
+  "p": 0.98
+ },
+ {
+  "word": ",000",
+  "start": 9.8,
+  "end": 10.28,
+  "p": 0.99
+ },
+ {
+  "word": "emus",
+  "start": 10.28,
+  "end": 10.76,
+  "p": 0.93
+ },
+ {
+  "word": "storm",
+  "start": 10.76,
+  "end": 11.16,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 11.16,
+  "end": 11.34,
+  "p": 0.98
+ },
+ {
+  "word": "wheat",
+  "start": 11.34,
+  "end": 11.54,
+  "p": 1.0
+ },
+ {
+  "word": "farms.",
+  "start": 11.54,
+  "end": 11.9,
+  "p": 1.0
+ },
+ {
+  "word": "They",
+  "start": 12.12,
+  "end": 12.36,
+  "p": 1.0
+ },
+ {
+  "word": "eat",
+  "start": 12.36,
+  "end": 12.58,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 12.58,
+  "end": 12.7,
+  "p": 0.99
+ },
+ {
+  "word": "crops",
+  "start": 12.7,
+  "end": 13.04,
+  "p": 1.0
+ },
+ {
+  "word": "and",
+  "start": 13.04,
+  "end": 13.24,
+  "p": 0.99
+ },
+ {
+  "word": "smash",
+  "start": 13.24,
+  "end": 13.66,
+  "p": 1.0
+ },
+ {
+  "word": "through",
+  "start": 13.66,
+  "end": 13.86,
+  "p": 1.0
+ },
+ {
+  "word": "fences.",
+  "start": 13.86,
+  "end": 14.24,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 14.94,
+  "end": 15.58,
+  "p": 0.98
+ },
+ {
+  "word": "farmers",
+  "start": 15.58,
+  "end": 15.96,
+  "p": 1.0
+ },
+ {
+  "word": "ask",
+  "start": 15.96,
+  "end": 16.24,
+  "p": 1.0
+ },
+ {
+  "word": "for",
+  "start": 16.24,
+  "end": 16.4,
+  "p": 1.0
+ },
+ {
+  "word": "help.",
+  "start": 16.4,
+  "end": 16.7,
+  "p": 1.0
+ },
+ {
+  "word": "So,",
+  "start": 16.94,
+  "end": 17.36,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 17.56,
+  "end": 17.62,
+  "p": 1.0
+ },
+ {
+  "word": "army",
+  "start": 17.62,
+  "end": 17.86,
+  "p": 0.89
+ },
+ {
+  "word": "sends",
+  "start": 17.86,
+  "end": 18.18,
+  "p": 1.0
+ },
+ {
+  "word": "Major",
+  "start": 18.18,
+  "end": 18.5,
+  "p": 0.99
+ },
+ {
+  "word": "Meredith,",
+  "start": 18.5,
+  "end": 18.9,
+  "p": 1.0
+ },
+ {
+  "word": "two",
+  "start": 19.14,
+  "end": 19.3,
+  "p": 0.94
+ },
+ {
+  "word": "machine",
+  "start": 19.3,
+  "end": 19.62,
+  "p": 1.0
+ },
+ {
+  "word": "guns,",
+  "start": 19.62,
+  "end": 19.96,
+  "p": 1.0
+ },
+ {
+  "word": "and",
+  "start": 20.12,
+  "end": 20.22,
+  "p": 1.0
+ },
+ {
+  "word": "10",
+  "start": 20.22,
+  "end": 20.52,
+  "p": 0.98
+ },
+ {
+  "word": ",000",
+  "start": 20.52,
+  "end": 21.04,
+  "p": 1.0
+ },
+ {
+  "word": "bullets.",
+  "start": 21.04,
+  "end": 21.42,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 21.66,
+  "end": 22.0,
+  "p": 1.0
+ },
+ {
+  "word": "soldiers",
+  "start": 22.0,
+  "end": 22.34,
+  "p": 1.0
+ },
+ {
+  "word": "take",
+  "start": 22.34,
+  "end": 22.68,
+  "p": 1.0
+ },
+ {
+  "word": "aim.",
+  "start": 22.68,
+  "end": 23.0,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 23.18,
+  "end": 23.44,
+  "p": 1.0
+ },
+ {
+  "word": "emus",
+  "start": 23.44,
+  "end": 23.8,
+  "p": 1.0
+ },
+ {
+  "word": "split",
+  "start": 23.8,
+  "end": 24.14,
+  "p": 1.0
+ },
+ {
+  "word": "up",
+  "start": 24.14,
+  "end": 24.32,
+  "p": 1.0
+ },
+ {
+  "word": "and",
+  "start": 24.32,
+  "end": 24.48,
+  "p": 1.0
+ },
+ {
+  "word": "sprint",
+  "start": 24.48,
+  "end": 24.84,
+  "p": 1.0
+ },
+ {
+  "word": "away",
+  "start": 24.84,
+  "end": 25.1,
+  "p": 1.0
+ },
+ {
+  "word": "at",
+  "start": 25.1,
+  "end": 25.28,
+  "p": 1.0
+ },
+ {
+  "word": "50",
+  "start": 25.28,
+  "end": 25.64,
+  "p": 1.0
+ },
+ {
+  "word": "kilometers",
+  "start": 25.64,
+  "end": 26.06,
+  "p": 0.71
+ },
+ {
+  "word": "an",
+  "start": 26.06,
+  "end": 26.3,
+  "p": 0.99
+ },
+ {
+  "word": "hour.",
+  "start": 26.3,
+  "end": 26.54,
+  "p": 1.0
+ },
+ {
+  "word": "They",
+  "start": 26.74,
+  "end": 26.98,
+  "p": 1.0
+ },
+ {
+  "word": "mount",
+  "start": 26.98,
+  "end": 27.2,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 27.2,
+  "end": 27.3,
+  "p": 1.0
+ },
+ {
+  "word": "gun",
+  "start": 27.3,
+  "end": 27.52,
+  "p": 1.0
+ },
+ {
+  "word": "on",
+  "start": 27.52,
+  "end": 27.68,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 27.68,
+  "end": 27.78,
+  "p": 1.0
+ },
+ {
+  "word": "truck.",
+  "start": 27.78,
+  "end": 28.14,
+  "p": 1.0
+ },
+ {
+  "word": "But",
+  "start": 28.14,
+  "end": 28.52,
+  "p": 0.94
+ },
+ {
+  "word": "the",
+  "start": 28.52,
+  "end": 28.64,
+  "p": 1.0
+ },
+ {
+  "word": "ground",
+  "start": 28.64,
+  "end": 28.92,
+  "p": 1.0
+ },
+ {
+  "word": "is",
+  "start": 28.92,
+  "end": 29.08,
+  "p": 1.0
+ },
+ {
+  "word": "so",
+  "start": 29.08,
+  "end": 29.26,
+  "p": 1.0
+ },
+ {
+  "word": "bumpy,",
+  "start": 29.26,
+  "end": 29.72,
+  "p": 1.0
+ },
+ {
+  "word": "nobody",
+  "start": 29.86,
+  "end": 30.06,
+  "p": 1.0
+ },
+ {
+  "word": "can",
+  "start": 30.06,
+  "end": 30.32,
+  "p": 1.0
+ },
+ {
+  "word": "aim.",
+  "start": 30.32,
+  "end": 30.68,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 30.92,
+  "end": 31.22,
+  "p": 1.0
+ },
+ {
+  "word": "army",
+  "start": 31.22,
+  "end": 31.46,
+  "p": 1.0
+ },
+ {
+  "word": "pulls",
+  "start": 31.46,
+  "end": 31.76,
+  "p": 1.0
+ },
+ {
+  "word": "out,",
+  "start": 31.76,
+  "end": 32.02,
+  "p": 1.0
+ },
+ {
+  "word": "comes",
+  "start": 32.22,
+  "end": 32.46,
+  "p": 1.0
+ },
+ {
+  "word": "back,",
+  "start": 32.46,
+  "end": 32.82,
+  "p": 1.0
+ },
+ {
+  "word": "and",
+  "start": 32.92,
+  "end": 33.1,
+  "p": 1.0
+ },
+ {
+  "word": "pulls",
+  "start": 33.1,
+  "end": 33.34,
+  "p": 1.0
+ },
+ {
+  "word": "out",
+  "start": 33.34,
+  "end": 33.52,
+  "p": 1.0
+ },
+ {
+  "word": "again.",
+  "start": 33.52,
+  "end": 33.84,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 34.04,
+  "end": 34.36,
+  "p": 1.0
+ },
+ {
+  "word": "emus",
+  "start": 34.36,
+  "end": 34.82,
+  "p": 0.99
+ },
+ {
+  "word": "stay.",
+  "start": 34.82,
+  "end": 35.2,
+  "p": 1.0
+ },
+ {
+  "word": "So",
+  "start": 35.48,
+  "end": 35.92,
+  "p": 1.0
+ },
+ {
+  "word": "how",
+  "start": 35.92,
+  "end": 36.38,
+  "p": 0.69
+ },
+ {
+  "word": "does",
+  "start": 36.38,
+  "end": 36.56,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 36.56,
+  "end": 36.68,
+  "p": 1.0
+ },
+ {
+  "word": "flock",
+  "start": 36.68,
+  "end": 36.96,
+  "p": 1.0
+ },
+ {
+  "word": "of",
+  "start": 36.96,
+  "end": 37.14,
+  "p": 1.0
+ },
+ {
+  "word": "birds",
+  "start": 37.14,
+  "end": 37.5,
+  "p": 1.0
+ },
+ {
+  "word": "beat",
+  "start": 37.5,
+  "end": 37.76,
+  "p": 1.0
+ },
+ {
+  "word": "an",
+  "start": 37.76,
+  "end": 37.92,
+  "p": 1.0
+ },
+ {
+  "word": "army?",
+  "start": 37.92,
+  "end": 38.28,
+  "p": 1.0
+ },
+ {
+  "word": "You",
+  "start": 38.54,
+  "end": 38.82,
+  "p": 1.0
+ },
+ {
+  "word": "see,",
+  "start": 38.82,
+  "end": 39.0,
+  "p": 1.0
+ },
+ {
+  "word": "emus",
+  "start": 39.26,
+  "end": 39.58,
+  "p": 1.0
+ },
+ {
+  "word": "don't",
+  "start": 39.58,
+  "end": 39.84,
+  "p": 1.0
+ },
+ {
+  "word": "run",
+  "start": 39.84,
+  "end": 40.08,
+  "p": 1.0
+ },
+ {
+  "word": "as",
+  "start": 40.08,
+  "end": 40.24,
+  "p": 1.0
+ },
+ {
+  "word": "one",
+  "start": 40.24,
+  "end": 40.5,
+  "p": 1.0
+ },
+ {
+  "word": "big",
+  "start": 40.5,
+  "end": 40.72,
+  "p": 1.0
+ },
+ {
+  "word": "group.",
+  "start": 40.72,
+  "end": 41.1,
+  "p": 1.0
+ },
+ {
+  "word": "They",
+  "start": 41.26,
+  "end": 41.5,
+  "p": 1.0
+ },
+ {
+  "word": "scatter",
+  "start": 41.5,
+  "end": 41.94,
+  "p": 1.0
+ },
+ {
+  "word": "into",
+  "start": 41.94,
+  "end": 42.18,
+  "p": 1.0
+ },
+ {
+  "word": "tiny",
+  "start": 42.18,
+  "end": 42.56,
+  "p": 1.0
+ },
+ {
+  "word": "ones.",
+  "start": 42.56,
+  "end": 42.9,
+  "p": 1.0
+ },
+ {
+  "word": "Ever",
+  "start": 43.18,
+  "end": 43.36,
+  "p": 1.0
+ },
+ {
+  "word": "tried",
+  "start": 43.36,
+  "end": 43.6,
+  "p": 0.98
+ },
+ {
+  "word": "to",
+  "start": 43.6,
+  "end": 43.7,
+  "p": 1.0
+ },
+ {
+  "word": "catch",
+  "start": 43.7,
+  "end": 43.94,
+  "p": 1.0
+ },
+ {
+  "word": "spilled",
+  "start": 43.94,
+  "end": 44.28,
+  "p": 1.0
+ },
+ {
+  "word": "marbles",
+  "start": 44.28,
+  "end": 44.7,
+  "p": 1.0
+ },
+ {
+  "word": "with",
+  "start": 44.7,
+  "end": 44.88,
+  "p": 1.0
+ },
+ {
+  "word": "one",
+  "start": 44.88,
+  "end": 45.08,
+  "p": 1.0
+ },
+ {
+  "word": "hand?",
+  "start": 45.08,
+  "end": 45.4,
+  "p": 1.0
+ },
+ {
+  "word": "Grab",
+  "start": 45.54,
+  "end": 45.88,
+  "p": 1.0
+ },
+ {
+  "word": "one",
+  "start": 45.88,
+  "end": 46.22,
+  "p": 1.0
+ },
+ {
+  "word": "and",
+  "start": 46.22,
+  "end": 46.44,
+  "p": 0.65
+ },
+ {
+  "word": "ten",
+  "start": 46.44,
+  "end": 46.74,
+  "p": 0.93
+ },
+ {
+  "word": "roll",
+  "start": 46.74,
+  "end": 47.0,
+  "p": 1.0
+ },
+ {
+  "word": "away.",
+  "start": 47.0,
+  "end": 47.32,
+  "p": 1.0
+ },
+ {
+  "word": "Meredith",
+  "start": 47.64,
+  "end": 47.96,
+  "p": 1.0
+ },
+ {
+  "word": "said",
+  "start": 47.96,
+  "end": 48.24,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 48.24,
+  "end": 48.4,
+  "p": 1.0
+ },
+ {
+  "word": "emus",
+  "start": 48.4,
+  "end": 48.76,
+  "p": 1.0
+ },
+ {
+  "word": "could",
+  "start": 48.76,
+  "end": 48.92,
+  "p": 1.0
+ },
+ {
+  "word": "face",
+  "start": 48.92,
+  "end": 49.2,
+  "p": 1.0
+ },
+ {
+  "word": "machine",
+  "start": 49.2,
+  "end": 49.58,
+  "p": 1.0
+ },
+ {
+  "word": "guns",
+  "start": 49.58,
+  "end": 49.88,
+  "p": 1.0
+ },
+ {
+  "word": "like",
+  "start": 49.88,
+  "end": 50.12,
+  "p": 1.0
+ },
+ {
+  "word": "tanks.",
+  "start": 50.12,
+  "end": 50.6,
+  "p": 1.0
+ },
+ {
+  "word": "History",
+  "start": 50.88,
+  "end": 51.28,
+  "p": 1.0
+ },
+ {
+  "word": "calls",
+  "start": 51.28,
+  "end": 51.62,
+  "p": 1.0
+ },
+ {
+  "word": "it",
+  "start": 51.62,
+  "end": 51.78,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 51.78,
+  "end": 52.04,
+  "p": 1.0
+ },
+ {
+  "word": "emu",
+  "start": 52.04,
+  "end": 52.48,
+  "p": 0.83
+ },
+ {
+  "word": "war.",
+  "start": 52.48,
+  "end": 52.78,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 53.06,
+  "end": 53.5,
+  "p": 1.0
+ },
+ {
+  "word": "emus",
+  "start": 53.5,
+  "end": 53.98,
+  "p": 1.0
+ },
+ {
+  "word": "never",
+  "start": 53.98,
+  "end": 54.2,
+  "p": 1.0
+ },
+ {
+  "word": "even",
+  "start": 54.2,
+  "end": 54.44,
+  "p": 1.0
+ },
+ {
+  "word": "knew",
+  "start": 54.44,
+  "end": 54.62,
+  "p": 1.0
+ },
+ {
+  "word": "there",
+  "start": 54.62,
+  "end": 54.78,
+  "p": 1.0
+ },
+ {
+  "word": "was",
+  "start": 54.78,
+  "end": 55.1,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 55.1,
+  "end": 55.22,
+  "p": 1.0
+ },
+ {
+  "word": "war.",
+  "start": 55.22,
+  "end": 55.5,
+  "p": 1.0
+ }
+]

@@ -1,0 +1,938 @@
+[
+ {
+  "word": "A",
+  "start": 0.0,
+  "end": 0.18,
+  "p": 0.94
+ },
+ {
+  "word": "glue",
+  "start": 0.18,
+  "end": 0.42,
+  "p": 1.0
+ },
+ {
+  "word": "so",
+  "start": 0.42,
+  "end": 0.76,
+  "p": 1.0
+ },
+ {
+  "word": "bad",
+  "start": 0.76,
+  "end": 1.16,
+  "p": 1.0
+ },
+ {
+  "word": "it",
+  "start": 1.16,
+  "end": 1.36,
+  "p": 0.99
+ },
+ {
+  "word": "couldn't",
+  "start": 1.36,
+  "end": 1.64,
+  "p": 1.0
+ },
+ {
+  "word": "hold",
+  "start": 1.64,
+  "end": 1.86,
+  "p": 1.0
+ },
+ {
+  "word": "anything",
+  "start": 1.86,
+  "end": 2.36,
+  "p": 0.99
+ },
+ {
+  "word": "became",
+  "start": 2.36,
+  "end": 2.84,
+  "p": 0.99
+ },
+ {
+  "word": "one",
+  "start": 2.84,
+  "end": 3.08,
+  "p": 1.0
+ },
+ {
+  "word": "of",
+  "start": 3.08,
+  "end": 3.18,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 3.18,
+  "end": 3.3,
+  "p": 1.0
+ },
+ {
+  "word": "best",
+  "start": 3.3,
+  "end": 3.58,
+  "p": 1.0
+ },
+ {
+  "word": "-selling",
+  "start": 3.58,
+  "end": 3.9,
+  "p": 0.95
+ },
+ {
+  "word": "office",
+  "start": 3.9,
+  "end": 4.24,
+  "p": 0.97
+ },
+ {
+  "word": "products",
+  "start": 4.24,
+  "end": 4.68,
+  "p": 1.0
+ },
+ {
+  "word": "ever.",
+  "start": 4.68,
+  "end": 5.1,
+  "p": 1.0
+ },
+ {
+  "word": "1968,",
+  "start": 5.88,
+  "end": 6.48,
+  "p": 0.91
+ },
+ {
+  "word": "Minnesota.",
+  "start": 7.18,
+  "end": 7.62,
+  "p": 1.0
+ },
+ {
+  "word": "Spencer",
+  "start": 7.98,
+  "end": 8.44,
+  "p": 1.0
+ },
+ {
+  "word": "Silver",
+  "start": 8.44,
+  "end": 8.92,
+  "p": 1.0
+ },
+ {
+  "word": "at",
+  "start": 8.92,
+  "end": 9.12,
+  "p": 0.99
+ },
+ {
+  "word": "3M",
+  "start": 9.12,
+  "end": 9.64,
+  "p": 1.0
+ },
+ {
+  "word": "is",
+  "start": 9.64,
+  "end": 9.84,
+  "p": 1.0
+ },
+ {
+  "word": "trying",
+  "start": 9.84,
+  "end": 10.08,
+  "p": 1.0
+ },
+ {
+  "word": "to",
+  "start": 10.08,
+  "end": 10.24,
+  "p": 1.0
+ },
+ {
+  "word": "invent",
+  "start": 10.24,
+  "end": 10.54,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 10.54,
+  "end": 10.74,
+  "p": 1.0
+ },
+ {
+  "word": "super",
+  "start": 10.74,
+  "end": 11.12,
+  "p": 1.0
+ },
+ {
+  "word": "-strong",
+  "start": 11.12,
+  "end": 11.46,
+  "p": 0.89
+ },
+ {
+  "word": "glue.",
+  "start": 11.46,
+  "end": 11.9,
+  "p": 1.0
+ },
+ {
+  "word": "Instead,",
+  "start": 12.68,
+  "end": 13.28,
+  "p": 1.0
+ },
+ {
+  "word": "he",
+  "start": 13.48,
+  "end": 13.56,
+  "p": 1.0
+ },
+ {
+  "word": "makes",
+  "start": 13.56,
+  "end": 13.76,
+  "p": 1.0
+ },
+ {
+  "word": "one",
+  "start": 13.76,
+  "end": 13.94,
+  "p": 1.0
+ },
+ {
+  "word": "so",
+  "start": 13.94,
+  "end": 14.22,
+  "p": 1.0
+ },
+ {
+  "word": "weak",
+  "start": 14.22,
+  "end": 14.68,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 14.68,
+  "end": 14.94,
+  "p": 0.82
+ },
+ {
+  "word": "paper",
+  "start": 14.94,
+  "end": 15.28,
+  "p": 1.0
+ },
+ {
+  "word": "sticks,",
+  "start": 15.28,
+  "end": 15.7,
+  "p": 0.99
+ },
+ {
+  "word": "then",
+  "start": 15.76,
+  "end": 15.94,
+  "p": 1.0
+ },
+ {
+  "word": "peels",
+  "start": 15.94,
+  "end": 16.32,
+  "p": 1.0
+ },
+ {
+  "word": "right",
+  "start": 16.32,
+  "end": 16.54,
+  "p": 1.0
+ },
+ {
+  "word": "off.",
+  "start": 16.54,
+  "end": 16.94,
+  "p": 1.0
+ },
+ {
+  "word": "Again",
+  "start": 17.18,
+  "end": 17.76,
+  "p": 1.0
+ },
+ {
+  "word": "and",
+  "start": 17.76,
+  "end": 18.1,
+  "p": 1.0
+ },
+ {
+  "word": "again.",
+  "start": 18.1,
+  "end": 18.52,
+  "p": 1.0
+ },
+ {
+  "word": "Nobody",
+  "start": 19.5,
+  "end": 20.1,
+  "p": 1.0
+ },
+ {
+  "word": "at",
+  "start": 20.1,
+  "end": 20.3,
+  "p": 1.0
+ },
+ {
+  "word": "3M",
+  "start": 20.3,
+  "end": 20.74,
+  "p": 1.0
+ },
+ {
+  "word": "can",
+  "start": 20.74,
+  "end": 20.88,
+  "p": 1.0
+ },
+ {
+  "word": "find",
+  "start": 20.88,
+  "end": 21.12,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 21.12,
+  "end": 21.24,
+  "p": 1.0
+ },
+ {
+  "word": "use",
+  "start": 21.24,
+  "end": 21.46,
+  "p": 1.0
+ },
+ {
+  "word": "for",
+  "start": 21.46,
+  "end": 21.7,
+  "p": 1.0
+ },
+ {
+  "word": "it.",
+  "start": 21.7,
+  "end": 21.86,
+  "p": 1.0
+ },
+ {
+  "word": "For",
+  "start": 22.08,
+  "end": 22.34,
+  "p": 1.0
+ },
+ {
+  "word": "five",
+  "start": 22.34,
+  "end": 22.74,
+  "p": 0.97
+ },
+ {
+  "word": "years.",
+  "start": 22.74,
+  "end": 23.24,
+  "p": 1.0
+ },
+ {
+  "word": "Then,",
+  "start": 23.58,
+  "end": 24.16,
+  "p": 1.0
+ },
+ {
+  "word": "colleague",
+  "start": 24.36,
+  "end": 24.66,
+  "p": 1.0
+ },
+ {
+  "word": "Art",
+  "start": 24.66,
+  "end": 24.92,
+  "p": 1.0
+ },
+ {
+  "word": "Fry",
+  "start": 24.92,
+  "end": 25.22,
+  "p": 0.82
+ },
+ {
+  "word": "has",
+  "start": 25.22,
+  "end": 25.52,
+  "p": 0.72
+ },
+ {
+  "word": "a",
+  "start": 25.52,
+  "end": 25.62,
+  "p": 1.0
+ },
+ {
+  "word": "problem.",
+  "start": 25.62,
+  "end": 26.0,
+  "p": 1.0
+ },
+ {
+  "word": "His",
+  "start": 26.22,
+  "end": 26.52,
+  "p": 1.0
+ },
+ {
+  "word": "bookmarks",
+  "start": 26.52,
+  "end": 27.02,
+  "p": 1.0
+ },
+ {
+  "word": "keep",
+  "start": 27.02,
+  "end": 27.22,
+  "p": 1.0
+ },
+ {
+  "word": "falling",
+  "start": 27.22,
+  "end": 27.56,
+  "p": 1.0
+ },
+ {
+  "word": "out",
+  "start": 27.56,
+  "end": 27.72,
+  "p": 1.0
+ },
+ {
+  "word": "of",
+  "start": 27.72,
+  "end": 27.82,
+  "p": 1.0
+ },
+ {
+  "word": "his",
+  "start": 27.82,
+  "end": 27.92,
+  "p": 1.0
+ },
+ {
+  "word": "choir",
+  "start": 27.92,
+  "end": 28.24,
+  "p": 0.95
+ },
+ {
+  "word": "hymn",
+  "start": 28.24,
+  "end": 28.5,
+  "p": 1.0
+ },
+ {
+  "word": "book.",
+  "start": 28.5,
+  "end": 28.74,
+  "p": 0.81
+ },
+ {
+  "word": "He",
+  "start": 29.28,
+  "end": 29.8,
+  "p": 0.99
+ },
+ {
+  "word": "dabs",
+  "start": 29.8,
+  "end": 30.18,
+  "p": 0.99
+ },
+ {
+  "word": "Silver's",
+  "start": 30.18,
+  "end": 30.62,
+  "p": 0.98
+ },
+ {
+  "word": "weak",
+  "start": 30.62,
+  "end": 30.86,
+  "p": 0.76
+ },
+ {
+  "word": "glue",
+  "start": 30.86,
+  "end": 31.14,
+  "p": 1.0
+ },
+ {
+  "word": "on",
+  "start": 31.14,
+  "end": 31.34,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 31.34,
+  "end": 31.44,
+  "p": 1.0
+ },
+ {
+  "word": "scrap",
+  "start": 31.44,
+  "end": 31.64,
+  "p": 1.0
+ },
+ {
+  "word": "of",
+  "start": 31.64,
+  "end": 31.86,
+  "p": 1.0
+ },
+ {
+  "word": "paper.",
+  "start": 31.86,
+  "end": 32.18,
+  "p": 1.0
+ },
+ {
+  "word": "It",
+  "start": 32.18,
+  "end": 32.72,
+  "p": 1.0
+ },
+ {
+  "word": "stays",
+  "start": 32.72,
+  "end": 33.1,
+  "p": 1.0
+ },
+ {
+  "word": "and",
+  "start": 33.1,
+  "end": 33.58,
+  "p": 0.85
+ },
+ {
+  "word": "peels",
+  "start": 33.58,
+  "end": 33.94,
+  "p": 1.0
+ },
+ {
+  "word": "off",
+  "start": 33.94,
+  "end": 34.12,
+  "p": 1.0
+ },
+ {
+  "word": "clean.",
+  "start": 34.12,
+  "end": 34.42,
+  "p": 1.0
+ },
+ {
+  "word": "So",
+  "start": 34.66,
+  "end": 35.06,
+  "p": 1.0
+ },
+ {
+  "word": "why",
+  "start": 35.06,
+  "end": 35.3,
+  "p": 0.99
+ },
+ {
+  "word": "does",
+  "start": 35.3,
+  "end": 35.46,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 35.46,
+  "end": 35.58,
+  "p": 1.0
+ },
+ {
+  "word": "glue",
+  "start": 35.58,
+  "end": 35.78,
+  "p": 1.0
+ },
+ {
+  "word": "that",
+  "start": 35.78,
+  "end": 35.96,
+  "p": 1.0
+ },
+ {
+  "word": "fails",
+  "start": 35.96,
+  "end": 36.38,
+  "p": 1.0
+ },
+ {
+  "word": "at",
+  "start": 36.38,
+  "end": 36.64,
+  "p": 1.0
+ },
+ {
+  "word": "gluing",
+  "start": 36.64,
+  "end": 37.0,
+  "p": 0.99
+ },
+ {
+  "word": "work",
+  "start": 37.0,
+  "end": 37.38,
+  "p": 0.98
+ },
+ {
+  "word": "so",
+  "start": 37.38,
+  "end": 37.6,
+  "p": 1.0
+ },
+ {
+  "word": "well?",
+  "start": 37.6,
+  "end": 37.96,
+  "p": 1.0
+ },
+ {
+  "word": "You",
+  "start": 38.26,
+  "end": 38.54,
+  "p": 1.0
+ },
+ {
+  "word": "see,",
+  "start": 38.54,
+  "end": 38.72,
+  "p": 1.0
+ },
+ {
+  "word": "Silver's",
+  "start": 39.02,
+  "end": 39.44,
+  "p": 1.0
+ },
+ {
+  "word": "glue",
+  "start": 39.44,
+  "end": 39.66,
+  "p": 1.0
+ },
+ {
+  "word": "is",
+  "start": 39.66,
+  "end": 39.84,
+  "p": 1.0
+ },
+ {
+  "word": "made",
+  "start": 39.84,
+  "end": 39.98,
+  "p": 1.0
+ },
+ {
+  "word": "of",
+  "start": 39.98,
+  "end": 40.12,
+  "p": 1.0
+ },
+ {
+  "word": "tiny",
+  "start": 40.12,
+  "end": 40.46,
+  "p": 1.0
+ },
+ {
+  "word": "bubbles.",
+  "start": 40.46,
+  "end": 40.92,
+  "p": 1.0
+ },
+ {
+  "word": "Only",
+  "start": 41.32,
+  "end": 41.5,
+  "p": 1.0
+ },
+ {
+  "word": "their",
+  "start": 41.5,
+  "end": 41.7,
+  "p": 1.0
+ },
+ {
+  "word": "tops",
+  "start": 41.7,
+  "end": 42.12,
+  "p": 1.0
+ },
+ {
+  "word": "touch",
+  "start": 42.12,
+  "end": 42.42,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 42.42,
+  "end": 42.56,
+  "p": 1.0
+ },
+ {
+  "word": "page.",
+  "start": 42.56,
+  "end": 42.94,
+  "p": 1.0
+ },
+ {
+  "word": "Like",
+  "start": 43.08,
+  "end": 43.38,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 43.38,
+  "end": 43.48,
+  "p": 1.0
+ },
+ {
+  "word": "ball",
+  "start": 43.48,
+  "end": 43.66,
+  "p": 1.0
+ },
+ {
+  "word": "pit.",
+  "start": 43.66,
+  "end": 43.92,
+  "p": 1.0
+ },
+ {
+  "word": "Only",
+  "start": 44.1,
+  "end": 44.4,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 44.4,
+  "end": 44.56,
+  "p": 1.0
+ },
+ {
+  "word": "top",
+  "start": 44.56,
+  "end": 44.8,
+  "p": 1.0
+ },
+ {
+  "word": "balls",
+  "start": 44.8,
+  "end": 45.1,
+  "p": 1.0
+ },
+ {
+  "word": "touch",
+  "start": 45.1,
+  "end": 45.36,
+  "p": 1.0
+ },
+ {
+  "word": "you,",
+  "start": 45.36,
+  "end": 45.56,
+  "p": 1.0
+ },
+ {
+  "word": "so",
+  "start": 45.64,
+  "end": 45.84,
+  "p": 1.0
+ },
+ {
+  "word": "you",
+  "start": 45.84,
+  "end": 45.96,
+  "p": 1.0
+ },
+ {
+  "word": "climb",
+  "start": 45.96,
+  "end": 46.24,
+  "p": 1.0
+ },
+ {
+  "word": "right",
+  "start": 46.24,
+  "end": 46.42,
+  "p": 1.0
+ },
+ {
+  "word": "out.",
+  "start": 46.42,
+  "end": 46.7,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 47.24,
+  "end": 47.78,
+  "p": 1.0
+ },
+ {
+  "word": "first",
+  "start": 47.78,
+  "end": 48.08,
+  "p": 1.0
+ },
+ {
+  "word": "launch",
+  "start": 48.08,
+  "end": 48.38,
+  "p": 1.0
+ },
+ {
+  "word": "flopped.",
+  "start": 48.38,
+  "end": 48.96,
+  "p": 1.0
+ },
+ {
+  "word": "So",
+  "start": 49.1,
+  "end": 49.48,
+  "p": 1.0
+ },
+ {
+  "word": "3M",
+  "start": 49.48,
+  "end": 50.04,
+  "p": 0.96
+ },
+ {
+  "word": "gave",
+  "start": 50.04,
+  "end": 50.26,
+  "p": 1.0
+ },
+ {
+  "word": "away",
+  "start": 50.26,
+  "end": 50.48,
+  "p": 1.0
+ },
+ {
+  "word": "free",
+  "start": 50.48,
+  "end": 50.72,
+  "p": 1.0
+ },
+ {
+  "word": "pads,",
+  "start": 50.72,
+  "end": 51.14,
+  "p": 1.0
+ },
+ {
+  "word": "and",
+  "start": 51.18,
+  "end": 51.54,
+  "p": 1.0
+ },
+ {
+  "word": "people",
+  "start": 51.54,
+  "end": 51.9,
+  "p": 1.0
+ },
+ {
+  "word": "were",
+  "start": 51.9,
+  "end": 52.14,
+  "p": 1.0
+ },
+ {
+  "word": "hooked.",
+  "start": 52.14,
+  "end": 52.52,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 52.7,
+  "end": 53.0,
+  "p": 1.0
+ },
+ {
+  "word": "failed",
+  "start": 53.0,
+  "end": 53.32,
+  "p": 1.0
+ },
+ {
+  "word": "glue",
+  "start": 53.32,
+  "end": 53.62,
+  "p": 1.0
+ },
+ {
+  "word": "became",
+  "start": 53.62,
+  "end": 54.06,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 54.06,
+  "end": 54.28,
+  "p": 1.0
+ },
+ {
+  "word": "post",
+  "start": 54.28,
+  "end": 54.6,
+  "p": 0.78
+ },
+ {
+  "word": "-it",
+  "start": 54.6,
+  "end": 54.74,
+  "p": 1.0
+ },
+ {
+  "word": "note.",
+  "start": 54.74,
+  "end": 54.98,
+  "p": 1.0
+ }
+]

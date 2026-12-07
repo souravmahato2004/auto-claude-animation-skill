@@ -1,0 +1,1442 @@
+[
+ {
+  "word": "Sweden",
+  "start": 0.0,
+  "end": 0.44,
+  "p": 0.99
+ },
+ {
+  "word": "built",
+  "start": 0.44,
+  "end": 0.74,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 0.74,
+  "end": 0.92,
+  "p": 1.0
+ },
+ {
+  "word": "warship",
+  "start": 0.92,
+  "end": 1.4,
+  "p": 1.0
+ },
+ {
+  "word": "to",
+  "start": 1.4,
+  "end": 1.6,
+  "p": 1.0
+ },
+ {
+  "word": "rule",
+  "start": 1.6,
+  "end": 1.92,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 1.92,
+  "end": 2.12,
+  "p": 1.0
+ },
+ {
+  "word": "seas,",
+  "start": 2.12,
+  "end": 2.54,
+  "p": 0.99
+ },
+ {
+  "word": "and",
+  "start": 2.72,
+  "end": 3.0,
+  "p": 1.0
+ },
+ {
+  "word": "it",
+  "start": 3.0,
+  "end": 3.12,
+  "p": 1.0
+ },
+ {
+  "word": "sank",
+  "start": 3.12,
+  "end": 3.46,
+  "p": 1.0
+ },
+ {
+  "word": "before",
+  "start": 3.46,
+  "end": 3.8,
+  "p": 1.0
+ },
+ {
+  "word": "it",
+  "start": 3.8,
+  "end": 4.0,
+  "p": 1.0
+ },
+ {
+  "word": "even",
+  "start": 4.0,
+  "end": 4.16,
+  "p": 0.98
+ },
+ {
+  "word": "left",
+  "start": 4.16,
+  "end": 4.4,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 4.4,
+  "end": 4.56,
+  "p": 1.0
+ },
+ {
+  "word": "harbor.",
+  "start": 4.56,
+  "end": 4.88,
+  "p": 0.91
+ },
+ {
+  "word": "August",
+  "start": 5.36,
+  "end": 5.86,
+  "p": 0.75
+ },
+ {
+  "word": "10,",
+  "start": 5.86,
+  "end": 6.18,
+  "p": 1.0
+ },
+ {
+  "word": "1628.",
+  "start": 6.44,
+  "end": 7.4,
+  "p": 1.0
+ },
+ {
+  "word": "Stockholm.",
+  "start": 7.72,
+  "end": 8.24,
+  "p": 0.9
+ },
+ {
+  "word": "Crowds",
+  "start": 8.7,
+  "end": 9.3,
+  "p": 1.0
+ },
+ {
+  "word": "lined",
+  "start": 9.3,
+  "end": 9.58,
+  "p": 0.48
+ },
+ {
+  "word": "the",
+  "start": 9.58,
+  "end": 9.76,
+  "p": 1.0
+ },
+ {
+  "word": "shore",
+  "start": 9.76,
+  "end": 10.02,
+  "p": 1.0
+ },
+ {
+  "word": "to",
+  "start": 10.02,
+  "end": 10.24,
+  "p": 1.0
+ },
+ {
+  "word": "watch",
+  "start": 10.24,
+  "end": 10.48,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 10.48,
+  "end": 10.66,
+  "p": 1.0
+ },
+ {
+  "word": "mighty",
+  "start": 10.66,
+  "end": 11.0,
+  "p": 1.0
+ },
+ {
+  "word": "Vasa",
+  "start": 11.0,
+  "end": 11.5,
+  "p": 0.83
+ },
+ {
+  "word": "sail.",
+  "start": 11.5,
+  "end": 11.94,
+  "p": 1.0
+ },
+ {
+  "word": "She",
+  "start": 12.16,
+  "end": 12.44,
+  "p": 1.0
+ },
+ {
+  "word": "carries",
+  "start": 12.44,
+  "end": 12.78,
+  "p": 0.68
+ },
+ {
+  "word": "64",
+  "start": 12.78,
+  "end": 13.38,
+  "p": 0.82
+ },
+ {
+  "word": "cannons",
+  "start": 13.38,
+  "end": 13.96,
+  "p": 0.99
+ },
+ {
+  "word": "because",
+  "start": 13.96,
+  "end": 14.36,
+  "p": 0.6
+ },
+ {
+  "word": "the",
+  "start": 14.36,
+  "end": 14.54,
+  "p": 1.0
+ },
+ {
+  "word": "king",
+  "start": 14.54,
+  "end": 14.76,
+  "p": 0.8
+ },
+ {
+  "word": "wanted",
+  "start": 14.76,
+  "end": 15.08,
+  "p": 1.0
+ },
+ {
+  "word": "more",
+  "start": 15.08,
+  "end": 15.38,
+  "p": 1.0
+ },
+ {
+  "word": "guns",
+  "start": 15.38,
+  "end": 15.7,
+  "p": 1.0
+ },
+ {
+  "word": "than",
+  "start": 15.7,
+  "end": 15.84,
+  "p": 1.0
+ },
+ {
+  "word": "anyone.",
+  "start": 15.84,
+  "end": 16.22,
+  "p": 0.99
+ },
+ {
+  "word": "Weeks",
+  "start": 16.62,
+  "end": 17.02,
+  "p": 1.0
+ },
+ {
+  "word": "earlier,",
+  "start": 17.02,
+  "end": 17.32,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 17.5,
+  "end": 17.72,
+  "p": 1.0
+ },
+ {
+  "word": "test.",
+  "start": 17.72,
+  "end": 18.02,
+  "p": 1.0
+ },
+ {
+  "word": "Thirty",
+  "start": 18.36,
+  "end": 18.64,
+  "p": 0.67
+ },
+ {
+  "word": "sailors",
+  "start": 18.64,
+  "end": 19.14,
+  "p": 1.0
+ },
+ {
+  "word": "ran",
+  "start": 19.14,
+  "end": 19.46,
+  "p": 1.0
+ },
+ {
+  "word": "side",
+  "start": 19.46,
+  "end": 19.82,
+  "p": 1.0
+ },
+ {
+  "word": "to",
+  "start": 19.82,
+  "end": 19.94,
+  "p": 0.81
+ },
+ {
+  "word": "side",
+  "start": 19.94,
+  "end": 20.24,
+  "p": 1.0
+ },
+ {
+  "word": "across",
+  "start": 20.24,
+  "end": 20.5,
+  "p": 1.0
+ },
+ {
+  "word": "her",
+  "start": 20.5,
+  "end": 20.74,
+  "p": 1.0
+ },
+ {
+  "word": "deck.",
+  "start": 20.74,
+  "end": 21.04,
+  "p": 1.0
+ },
+ {
+  "word": "After",
+  "start": 21.4,
+  "end": 21.6,
+  "p": 1.0
+ },
+ {
+  "word": "three",
+  "start": 21.6,
+  "end": 21.86,
+  "p": 0.99
+ },
+ {
+  "word": "runs,",
+  "start": 21.86,
+  "end": 22.22,
+  "p": 1.0
+ },
+ {
+  "word": "she",
+  "start": 22.4,
+  "end": 22.56,
+  "p": 1.0
+ },
+ {
+  "word": "rocked",
+  "start": 22.56,
+  "end": 22.94,
+  "p": 1.0
+ },
+ {
+  "word": "so",
+  "start": 22.94,
+  "end": 23.16,
+  "p": 1.0
+ },
+ {
+  "word": "hard",
+  "start": 23.16,
+  "end": 23.58,
+  "p": 1.0
+ },
+ {
+  "word": "they",
+  "start": 23.58,
+  "end": 23.78,
+  "p": 0.97
+ },
+ {
+  "word": "stopped",
+  "start": 23.78,
+  "end": 24.12,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 24.12,
+  "end": 24.32,
+  "p": 1.0
+ },
+ {
+  "word": "test.",
+  "start": 24.32,
+  "end": 24.66,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 24.86,
+  "end": 25.16,
+  "p": 1.0
+ },
+ {
+  "word": "admiral",
+  "start": 25.16,
+  "end": 25.52,
+  "p": 0.92
+ },
+ {
+  "word": "sighed,",
+  "start": 25.52,
+  "end": 26.02,
+  "p": 1.0
+ },
+ {
+  "word": "if",
+  "start": 26.08,
+  "end": 26.52,
+  "p": 0.42
+ },
+ {
+  "word": "only",
+  "start": 26.52,
+  "end": 26.78,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 26.78,
+  "end": 26.96,
+  "p": 1.0
+ },
+ {
+  "word": "king",
+  "start": 26.96,
+  "end": 27.2,
+  "p": 0.99
+ },
+ {
+  "word": "were",
+  "start": 27.2,
+  "end": 27.4,
+  "p": 1.0
+ },
+ {
+  "word": "here,",
+  "start": 27.4,
+  "end": 27.68,
+  "p": 1.0
+ },
+ {
+  "word": "and",
+  "start": 27.82,
+  "end": 28.2,
+  "p": 1.0
+ },
+ {
+  "word": "let",
+  "start": 28.2,
+  "end": 28.36,
+  "p": 1.0
+ },
+ {
+  "word": "her",
+  "start": 28.36,
+  "end": 28.5,
+  "p": 1.0
+ },
+ {
+  "word": "sail.",
+  "start": 28.5,
+  "end": 28.82,
+  "p": 1.0
+ },
+ {
+  "word": "Now",
+  "start": 28.82,
+  "end": 29.54,
+  "p": 0.93
+ },
+ {
+  "word": "the",
+  "start": 29.54,
+  "end": 29.76,
+  "p": 0.85
+ },
+ {
+  "word": "Vasa",
+  "start": 29.76,
+  "end": 30.1,
+  "p": 0.84
+ },
+ {
+  "word": "sets",
+  "start": 30.1,
+  "end": 30.44,
+  "p": 1.0
+ },
+ {
+  "word": "her",
+  "start": 30.44,
+  "end": 30.6,
+  "p": 1.0
+ },
+ {
+  "word": "sails,",
+  "start": 30.6,
+  "end": 31.0,
+  "p": 1.0
+ },
+ {
+  "word": "fires",
+  "start": 31.32,
+  "end": 31.56,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 31.56,
+  "end": 31.72,
+  "p": 1.0
+ },
+ {
+  "word": "salute,",
+  "start": 31.72,
+  "end": 32.04,
+  "p": 1.0
+ },
+ {
+  "word": "and",
+  "start": 32.08,
+  "end": 32.32,
+  "p": 1.0
+ },
+ {
+  "word": "glides",
+  "start": 32.32,
+  "end": 32.82,
+  "p": 1.0
+ },
+ {
+  "word": "out.",
+  "start": 32.82,
+  "end": 33.06,
+  "p": 1.0
+ },
+ {
+  "word": "A",
+  "start": 33.22,
+  "end": 33.5,
+  "p": 1.0
+ },
+ {
+  "word": "gentle",
+  "start": 33.5,
+  "end": 33.78,
+  "p": 1.0
+ },
+ {
+  "word": "breeze",
+  "start": 33.78,
+  "end": 34.18,
+  "p": 1.0
+ },
+ {
+  "word": "leans",
+  "start": 34.18,
+  "end": 34.6,
+  "p": 1.0
+ },
+ {
+  "word": "her",
+  "start": 34.6,
+  "end": 34.76,
+  "p": 1.0
+ },
+ {
+  "word": "over.",
+  "start": 34.76,
+  "end": 35.04,
+  "p": 1.0
+ },
+ {
+  "word": "She",
+  "start": 35.28,
+  "end": 35.6,
+  "p": 1.0
+ },
+ {
+  "word": "rights",
+  "start": 35.6,
+  "end": 35.84,
+  "p": 0.5
+ },
+ {
+  "word": "herself.",
+  "start": 35.84,
+  "end": 36.26,
+  "p": 1.0
+ },
+ {
+  "word": "Then",
+  "start": 36.5,
+  "end": 36.84,
+  "p": 1.0
+ },
+ {
+  "word": "another",
+  "start": 36.84,
+  "end": 37.26,
+  "p": 0.96
+ },
+ {
+  "word": "gust.",
+  "start": 37.26,
+  "end": 37.64,
+  "p": 1.0
+ },
+ {
+  "word": "Water",
+  "start": 37.9,
+  "end": 38.34,
+  "p": 1.0
+ },
+ {
+  "word": "pours",
+  "start": 38.34,
+  "end": 38.88,
+  "p": 1.0
+ },
+ {
+  "word": "in",
+  "start": 38.88,
+  "end": 39.04,
+  "p": 1.0
+ },
+ {
+  "word": "through",
+  "start": 39.04,
+  "end": 39.2,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 39.2,
+  "end": 39.34,
+  "p": 1.0
+ },
+ {
+  "word": "open",
+  "start": 39.34,
+  "end": 39.58,
+  "p": 1.0
+ },
+ {
+  "word": "gun",
+  "start": 39.58,
+  "end": 39.78,
+  "p": 1.0
+ },
+ {
+  "word": "ports,",
+  "start": 39.78,
+  "end": 40.2,
+  "p": 0.77
+ },
+ {
+  "word": "and",
+  "start": 40.24,
+  "end": 40.42,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 40.42,
+  "end": 40.54,
+  "p": 1.0
+ },
+ {
+  "word": "pride",
+  "start": 40.54,
+  "end": 40.84,
+  "p": 0.99
+ },
+ {
+  "word": "of",
+  "start": 40.84,
+  "end": 41.0,
+  "p": 1.0
+ },
+ {
+  "word": "Sweden",
+  "start": 41.0,
+  "end": 41.36,
+  "p": 1.0
+ },
+ {
+  "word": "sinks",
+  "start": 41.36,
+  "end": 41.86,
+  "p": 1.0
+ },
+ {
+  "word": "in",
+  "start": 41.86,
+  "end": 42.14,
+  "p": 1.0
+ },
+ {
+  "word": "minutes.",
+  "start": 42.14,
+  "end": 42.56,
+  "p": 1.0
+ },
+ {
+  "word": "Her",
+  "start": 42.78,
+  "end": 43.06,
+  "p": 1.0
+ },
+ {
+  "word": "whole",
+  "start": 43.06,
+  "end": 43.24,
+  "p": 1.0
+ },
+ {
+  "word": "voyage?",
+  "start": 43.24,
+  "end": 43.64,
+  "p": 1.0
+ },
+ {
+  "word": "About",
+  "start": 43.84,
+  "end": 44.2,
+  "p": 1.0
+ },
+ {
+  "word": "1",
+  "start": 44.2,
+  "end": 44.42,
+  "p": 0.82
+ },
+ {
+  "word": ",300",
+  "start": 44.42,
+  "end": 44.9,
+  "p": 1.0
+ },
+ {
+  "word": "meters.",
+  "start": 44.9,
+  "end": 45.32,
+  "p": 0.94
+ },
+ {
+  "word": "Shorter",
+  "start": 45.66,
+  "end": 45.98,
+  "p": 1.0
+ },
+ {
+  "word": "than",
+  "start": 45.98,
+  "end": 46.14,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 46.14,
+  "end": 46.24,
+  "p": 1.0
+ },
+ {
+  "word": "walk",
+  "start": 46.24,
+  "end": 46.42,
+  "p": 1.0
+ },
+ {
+  "word": "to",
+  "start": 46.42,
+  "end": 46.56,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 46.56,
+  "end": 46.68,
+  "p": 1.0
+ },
+ {
+  "word": "shops.",
+  "start": 46.68,
+  "end": 47.04,
+  "p": 1.0
+ },
+ {
+  "word": "So",
+  "start": 47.46,
+  "end": 47.74,
+  "p": 1.0
+ },
+ {
+  "word": "how",
+  "start": 47.74,
+  "end": 48.1,
+  "p": 0.88
+ },
+ {
+  "word": "does",
+  "start": 48.1,
+  "end": 48.28,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 48.28,
+  "end": 48.46,
+  "p": 1.0
+ },
+ {
+  "word": "warship",
+  "start": 48.46,
+  "end": 48.94,
+  "p": 1.0
+ },
+ {
+  "word": "lose",
+  "start": 48.94,
+  "end": 49.16,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 49.16,
+  "end": 49.36,
+  "p": 1.0
+ },
+ {
+  "word": "fight",
+  "start": 49.36,
+  "end": 49.6,
+  "p": 1.0
+ },
+ {
+  "word": "with",
+  "start": 49.6,
+  "end": 49.78,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 49.78,
+  "end": 49.92,
+  "p": 1.0
+ },
+ {
+  "word": "breeze?",
+  "start": 49.92,
+  "end": 50.24,
+  "p": 1.0
+ },
+ {
+  "word": "You",
+  "start": 50.56,
+  "end": 50.94,
+  "p": 1.0
+ },
+ {
+  "word": "see,",
+  "start": 50.94,
+  "end": 51.12,
+  "p": 1.0
+ },
+ {
+  "word": "all",
+  "start": 51.32,
+  "end": 51.5,
+  "p": 1.0
+ },
+ {
+  "word": "those",
+  "start": 51.5,
+  "end": 51.72,
+  "p": 1.0
+ },
+ {
+  "word": "heavy",
+  "start": 51.72,
+  "end": 52.0,
+  "p": 1.0
+ },
+ {
+  "word": "cannons",
+  "start": 52.0,
+  "end": 52.44,
+  "p": 1.0
+ },
+ {
+  "word": "sat",
+  "start": 52.44,
+  "end": 52.8,
+  "p": 1.0
+ },
+ {
+  "word": "high",
+  "start": 52.8,
+  "end": 53.1,
+  "p": 1.0
+ },
+ {
+  "word": "up",
+  "start": 53.1,
+  "end": 53.42,
+  "p": 1.0
+ },
+ {
+  "word": "on",
+  "start": 53.42,
+  "end": 53.68,
+  "p": 0.72
+ },
+ {
+  "word": "two",
+  "start": 53.68,
+  "end": 53.94,
+  "p": 1.0
+ },
+ {
+  "word": "gun",
+  "start": 53.94,
+  "end": 54.2,
+  "p": 0.97
+ },
+ {
+  "word": "decks.",
+  "start": 54.2,
+  "end": 54.52,
+  "p": 1.0
+ },
+ {
+  "word": "Ever",
+  "start": 54.78,
+  "end": 55.04,
+  "p": 1.0
+ },
+ {
+  "word": "carried",
+  "start": 55.04,
+  "end": 55.34,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 55.34,
+  "end": 55.44,
+  "p": 1.0
+ },
+ {
+  "word": "tall",
+  "start": 55.44,
+  "end": 55.68,
+  "p": 1.0
+ },
+ {
+  "word": "stack",
+  "start": 55.68,
+  "end": 55.94,
+  "p": 1.0
+ },
+ {
+  "word": "of",
+  "start": 55.94,
+  "end": 56.12,
+  "p": 1.0
+ },
+ {
+  "word": "books?",
+  "start": 56.12,
+  "end": 56.44,
+  "p": 1.0
+ },
+ {
+  "word": "Heavy",
+  "start": 56.44,
+  "end": 57.0,
+  "p": 0.98
+ },
+ {
+  "word": "on",
+  "start": 57.0,
+  "end": 57.2,
+  "p": 1.0
+ },
+ {
+  "word": "top,",
+  "start": 57.2,
+  "end": 57.52,
+  "p": 1.0
+ },
+ {
+  "word": "one",
+  "start": 57.72,
+  "end": 58.0,
+  "p": 1.0
+ },
+ {
+  "word": "nudge",
+  "start": 58.0,
+  "end": 58.36,
+  "p": 1.0
+ },
+ {
+  "word": "and",
+  "start": 58.36,
+  "end": 58.58,
+  "p": 0.74
+ },
+ {
+  "word": "it",
+  "start": 58.58,
+  "end": 58.72,
+  "p": 1.0
+ },
+ {
+  "word": "tips.",
+  "start": 58.72,
+  "end": 59.08,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 59.28,
+  "end": 59.58,
+  "p": 1.0
+ },
+ {
+  "word": "Vasa",
+  "start": 59.58,
+  "end": 59.92,
+  "p": 0.75
+ },
+ {
+  "word": "was",
+  "start": 59.92,
+  "end": 60.3,
+  "p": 1.0
+ },
+ {
+  "word": "that",
+  "start": 60.3,
+  "end": 60.54,
+  "p": 1.0
+ },
+ {
+  "word": "stack.",
+  "start": 60.54,
+  "end": 60.98,
+  "p": 1.0
+ },
+ {
+  "word": "Her",
+  "start": 61.16,
+  "end": 61.42,
+  "p": 1.0
+ },
+ {
+  "word": "narrow",
+  "start": 61.42,
+  "end": 61.74,
+  "p": 1.0
+ },
+ {
+  "word": "hull",
+  "start": 61.74,
+  "end": 62.04,
+  "p": 1.0
+ },
+ {
+  "word": "had",
+  "start": 62.04,
+  "end": 62.32,
+  "p": 1.0
+ },
+ {
+  "word": "too",
+  "start": 62.32,
+  "end": 62.54,
+  "p": 1.0
+ },
+ {
+  "word": "little",
+  "start": 62.54,
+  "end": 62.8,
+  "p": 1.0
+ },
+ {
+  "word": "weight",
+  "start": 62.8,
+  "end": 63.1,
+  "p": 1.0
+ },
+ {
+  "word": "down",
+  "start": 63.1,
+  "end": 63.34,
+  "p": 1.0
+ },
+ {
+  "word": "low",
+  "start": 63.34,
+  "end": 63.6,
+  "p": 1.0
+ },
+ {
+  "word": "to",
+  "start": 63.6,
+  "end": 63.78,
+  "p": 1.0
+ },
+ {
+  "word": "balance",
+  "start": 63.78,
+  "end": 64.16,
+  "p": 1.0
+ },
+ {
+  "word": "it.",
+  "start": 64.16,
+  "end": 64.36,
+  "p": 1.0
+ },
+ {
+  "word": "She",
+  "start": 64.52,
+  "end": 64.88,
+  "p": 1.0
+ },
+ {
+  "word": "lay",
+  "start": 64.88,
+  "end": 65.06,
+  "p": 1.0
+ },
+ {
+  "word": "on",
+  "start": 65.06,
+  "end": 65.24,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 65.24,
+  "end": 65.36,
+  "p": 1.0
+ },
+ {
+  "word": "seabed",
+  "start": 65.36,
+  "end": 65.78,
+  "p": 1.0
+ },
+ {
+  "word": "for",
+  "start": 65.78,
+  "end": 65.94,
+  "p": 1.0
+ },
+ {
+  "word": "333",
+  "start": 65.94,
+  "end": 67.14,
+  "p": 0.99
+ },
+ {
+  "word": "years,",
+  "start": 67.14,
+  "end": 67.86,
+  "p": 1.0
+ },
+ {
+  "word": "until",
+  "start": 68.08,
+  "end": 68.28,
+  "p": 1.0
+ },
+ {
+  "word": "divers",
+  "start": 68.28,
+  "end": 68.7,
+  "p": 1.0
+ },
+ {
+  "word": "lifted",
+  "start": 68.7,
+  "end": 69.06,
+  "p": 1.0
+ },
+ {
+  "word": "her",
+  "start": 69.06,
+  "end": 69.24,
+  "p": 1.0
+ },
+ {
+  "word": "out",
+  "start": 69.24,
+  "end": 69.42,
+  "p": 1.0
+ },
+ {
+  "word": "in",
+  "start": 69.42,
+  "end": 69.56,
+  "p": 1.0
+ },
+ {
+  "word": "1961.",
+  "start": 69.56,
+  "end": 70.24,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 70.66,
+  "end": 70.96,
+  "p": 1.0
+ },
+ {
+  "word": "cold,",
+  "start": 70.96,
+  "end": 71.34,
+  "p": 1.0
+ },
+ {
+  "word": "brackish",
+  "start": 71.52,
+  "end": 71.92,
+  "p": 1.0
+ },
+ {
+  "word": "Baltic",
+  "start": 71.92,
+  "end": 72.38,
+  "p": 1.0
+ },
+ {
+  "word": "has",
+  "start": 72.38,
+  "end": 72.56,
+  "p": 1.0
+ },
+ {
+  "word": "no",
+  "start": 72.56,
+  "end": 72.78,
+  "p": 1.0
+ },
+ {
+  "word": "shipworms,",
+  "start": 72.78,
+  "end": 73.46,
+  "p": 1.0
+ },
+ {
+  "word": "so",
+  "start": 73.52,
+  "end": 73.72,
+  "p": 1.0
+ },
+ {
+  "word": "her",
+  "start": 73.72,
+  "end": 73.88,
+  "p": 1.0
+ },
+ {
+  "word": "wood",
+  "start": 73.88,
+  "end": 74.14,
+  "p": 1.0
+ },
+ {
+  "word": "barely",
+  "start": 74.14,
+  "end": 74.54,
+  "p": 1.0
+ },
+ {
+  "word": "rotted.",
+  "start": 74.54,
+  "end": 74.92,
+  "p": 1.0
+ },
+ {
+  "word": "Today,",
+  "start": 75.24,
+  "end": 75.56,
+  "p": 1.0
+ },
+ {
+  "word": "she's",
+  "start": 75.78,
+  "end": 75.98,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 75.98,
+  "end": 76.08,
+  "p": 1.0
+ },
+ {
+  "word": "most",
+  "start": 76.08,
+  "end": 76.4,
+  "p": 1.0
+ },
+ {
+  "word": "visited",
+  "start": 76.4,
+  "end": 76.74,
+  "p": 0.9
+ },
+ {
+  "word": "museum",
+  "start": 76.74,
+  "end": 77.2,
+  "p": 1.0
+ },
+ {
+  "word": "in",
+  "start": 77.2,
+  "end": 77.4,
+  "p": 1.0
+ },
+ {
+  "word": "Scandinavia.",
+  "start": 77.4,
+  "end": 78.1,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 78.28,
+  "end": 78.56,
+  "p": 1.0
+ },
+ {
+  "word": "warship",
+  "start": 78.56,
+  "end": 79.0,
+  "p": 1.0
+ },
+ {
+  "word": "that",
+  "start": 79.0,
+  "end": 79.16,
+  "p": 1.0
+ },
+ {
+  "word": "couldn't",
+  "start": 79.16,
+  "end": 79.44,
+  "p": 1.0
+ },
+ {
+  "word": "survive",
+  "start": 79.44,
+  "end": 79.82,
+  "p": 1.0
+ },
+ {
+  "word": "one",
+  "start": 79.82,
+  "end": 80.18,
+  "p": 1.0
+ },
+ {
+  "word": "mile",
+  "start": 80.18,
+  "end": 80.62,
+  "p": 1.0
+ },
+ {
+  "word": "now",
+  "start": 80.62,
+  "end": 80.98,
+  "p": 1.0
+ },
+ {
+  "word": "carries",
+  "start": 80.98,
+  "end": 81.36,
+  "p": 1.0
+ },
+ {
+  "word": "over",
+  "start": 81.36,
+  "end": 81.58,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 81.58,
+  "end": 81.74,
+  "p": 1.0
+ },
+ {
+  "word": "million",
+  "start": 81.74,
+  "end": 82.1,
+  "p": 1.0
+ },
+ {
+  "word": "passengers",
+  "start": 82.1,
+  "end": 82.66,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 82.66,
+  "end": 82.88,
+  "p": 1.0
+ },
+ {
+  "word": "year.",
+  "start": 82.88,
+  "end": 83.16,
+  "p": 1.0
+ }
+]

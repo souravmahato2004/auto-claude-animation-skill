@@ -1,0 +1,19 @@
+[  0.00-  3.70] NASA flies a spacecraft all the way to Mars, then loses it to a units mix-up.
+[  3.80-  5.30] December 1998, Florida.
+[  5.52-  8.14] The Mars Climate Orbiter blasts off to study Martian weather.
+[  8.32-  9.12] Two teams run it.
+[  9.20- 11.28] One writes the software, the other flies the ship.
+[ 11.44- 14.58] Every few days, tiny thrusters puff to keep it pointing the right way.
+[ 14.72- 17.02] The software reports each puff in pounds of force.
+[ 17.14- 19.10] The flight team reads those numbers as newtons.
+[ 19.26- 23.30] One pound is about four and a half newtons, so every push looks four and a half times too small.
+[ 23.48- 25.90] For nine months, those tiny errors quietly add up.
+[ 26.00- 27.98] A few navigators notice the path looks off.
+[ 28.14- 29.20] Nobody stops the mission.
+[ 29.20- 34.62] September 1999. The orbiter swings behind Mars and never calls home. It was meant to pass about
+[ 35.06- 39.94] 226 kilometers above the surface. It came in at around 57. The thin Martian air either burned it
+[ 39.94- 45.00] up or flung it off into space. Nobody knows which, so how do rocket scientists lose a $125 million
+[ 45.00- 49.40] spacecraft to a number? You see, a number means nothing without its unit. Ever followed a recipe
+[ 49.40- 54.24] that just says two of sugar, spoons, or cups? Same number. Very different cake. Every number in that
+[ 54.24- 57.86] software was correct. It was just speaking a different language. The ship sent to study the
+[ 57.86- 59.28] weather on Mars became part of it.

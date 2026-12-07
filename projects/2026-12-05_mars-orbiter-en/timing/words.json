@@ -1,0 +1,1106 @@
+[
+ {
+  "word": "NASA",
+  "start": 0.0,
+  "end": 0.3,
+  "p": 0.99
+ },
+ {
+  "word": "flies",
+  "start": 0.3,
+  "end": 0.62,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 0.62,
+  "end": 0.8,
+  "p": 1.0
+ },
+ {
+  "word": "spacecraft",
+  "start": 0.8,
+  "end": 1.16,
+  "p": 1.0
+ },
+ {
+  "word": "all",
+  "start": 1.16,
+  "end": 1.46,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 1.46,
+  "end": 1.6,
+  "p": 1.0
+ },
+ {
+  "word": "way",
+  "start": 1.6,
+  "end": 1.68,
+  "p": 1.0
+ },
+ {
+  "word": "to",
+  "start": 1.68,
+  "end": 1.78,
+  "p": 1.0
+ },
+ {
+  "word": "Mars,",
+  "start": 1.78,
+  "end": 2.06,
+  "p": 1.0
+ },
+ {
+  "word": "then",
+  "start": 2.16,
+  "end": 2.28,
+  "p": 1.0
+ },
+ {
+  "word": "loses",
+  "start": 2.28,
+  "end": 2.56,
+  "p": 1.0
+ },
+ {
+  "word": "it",
+  "start": 2.56,
+  "end": 2.78,
+  "p": 1.0
+ },
+ {
+  "word": "to",
+  "start": 2.78,
+  "end": 2.9,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 2.9,
+  "end": 3.0,
+  "p": 1.0
+ },
+ {
+  "word": "units",
+  "start": 3.0,
+  "end": 3.3,
+  "p": 0.84
+ },
+ {
+  "word": "mix",
+  "start": 3.3,
+  "end": 3.56,
+  "p": 0.96
+ },
+ {
+  "word": "-up.",
+  "start": 3.56,
+  "end": 3.72,
+  "p": 0.99
+ },
+ {
+  "word": "December",
+  "start": 3.82,
+  "end": 4.12,
+  "p": 0.99
+ },
+ {
+  "word": "1998,",
+  "start": 4.12,
+  "end": 4.72,
+  "p": 0.96
+ },
+ {
+  "word": "Florida.",
+  "start": 5.18,
+  "end": 5.46,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 5.66,
+  "end": 5.78,
+  "p": 1.0
+ },
+ {
+  "word": "Mars",
+  "start": 5.78,
+  "end": 6.02,
+  "p": 1.0
+ },
+ {
+  "word": "Climate",
+  "start": 6.02,
+  "end": 6.32,
+  "p": 0.95
+ },
+ {
+  "word": "Orbiter",
+  "start": 6.32,
+  "end": 6.7,
+  "p": 1.0
+ },
+ {
+  "word": "blasts",
+  "start": 6.7,
+  "end": 7.14,
+  "p": 1.0
+ },
+ {
+  "word": "off",
+  "start": 7.14,
+  "end": 7.26,
+  "p": 1.0
+ },
+ {
+  "word": "to",
+  "start": 7.26,
+  "end": 7.4,
+  "p": 1.0
+ },
+ {
+  "word": "study",
+  "start": 7.4,
+  "end": 7.64,
+  "p": 1.0
+ },
+ {
+  "word": "Martian",
+  "start": 7.64,
+  "end": 7.98,
+  "p": 1.0
+ },
+ {
+  "word": "weather.",
+  "start": 7.98,
+  "end": 8.24,
+  "p": 1.0
+ },
+ {
+  "word": "Two",
+  "start": 8.42,
+  "end": 8.58,
+  "p": 1.0
+ },
+ {
+  "word": "teams",
+  "start": 8.58,
+  "end": 8.84,
+  "p": 1.0
+ },
+ {
+  "word": "run",
+  "start": 8.84,
+  "end": 9.08,
+  "p": 1.0
+ },
+ {
+  "word": "it.",
+  "start": 9.08,
+  "end": 9.22,
+  "p": 1.0
+ },
+ {
+  "word": "One",
+  "start": 9.3,
+  "end": 9.46,
+  "p": 1.0
+ },
+ {
+  "word": "writes",
+  "start": 9.46,
+  "end": 9.68,
+  "p": 0.99
+ },
+ {
+  "word": "the",
+  "start": 9.68,
+  "end": 9.86,
+  "p": 1.0
+ },
+ {
+  "word": "software,",
+  "start": 9.86,
+  "end": 10.22,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 10.36,
+  "end": 10.44,
+  "p": 1.0
+ },
+ {
+  "word": "other",
+  "start": 10.44,
+  "end": 10.6,
+  "p": 1.0
+ },
+ {
+  "word": "flies",
+  "start": 10.6,
+  "end": 10.96,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 10.96,
+  "end": 11.12,
+  "p": 1.0
+ },
+ {
+  "word": "ship.",
+  "start": 11.12,
+  "end": 11.34,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 11.48,
+  "end": 11.62,
+  "p": 1.0
+ },
+ {
+  "word": "software",
+  "start": 11.62,
+  "end": 11.94,
+  "p": 1.0
+ },
+ {
+  "word": "reports",
+  "start": 11.94,
+  "end": 12.4,
+  "p": 1.0
+ },
+ {
+  "word": "every",
+  "start": 12.4,
+  "end": 12.64,
+  "p": 1.0
+ },
+ {
+  "word": "thruster",
+  "start": 12.64,
+  "end": 13.02,
+  "p": 1.0
+ },
+ {
+  "word": "puff",
+  "start": 13.02,
+  "end": 13.26,
+  "p": 1.0
+ },
+ {
+  "word": "and",
+  "start": 13.26,
+  "end": 13.38,
+  "p": 0.82
+ },
+ {
+  "word": "pounds",
+  "start": 13.38,
+  "end": 13.64,
+  "p": 1.0
+ },
+ {
+  "word": "of",
+  "start": 13.64,
+  "end": 13.8,
+  "p": 1.0
+ },
+ {
+  "word": "force.",
+  "start": 13.8,
+  "end": 14.08,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 14.2,
+  "end": 14.34,
+  "p": 1.0
+ },
+ {
+  "word": "flight",
+  "start": 14.34,
+  "end": 14.54,
+  "p": 1.0
+ },
+ {
+  "word": "team",
+  "start": 14.54,
+  "end": 14.78,
+  "p": 1.0
+ },
+ {
+  "word": "reads",
+  "start": 14.78,
+  "end": 15.02,
+  "p": 1.0
+ },
+ {
+  "word": "those",
+  "start": 15.02,
+  "end": 15.22,
+  "p": 1.0
+ },
+ {
+  "word": "numbers",
+  "start": 15.22,
+  "end": 15.54,
+  "p": 1.0
+ },
+ {
+  "word": "as",
+  "start": 15.54,
+  "end": 15.74,
+  "p": 1.0
+ },
+ {
+  "word": "newtons.",
+  "start": 15.74,
+  "end": 16.1,
+  "p": 0.96
+ },
+ {
+  "word": "One",
+  "start": 16.26,
+  "end": 16.42,
+  "p": 1.0
+ },
+ {
+  "word": "pound",
+  "start": 16.42,
+  "end": 16.66,
+  "p": 1.0
+ },
+ {
+  "word": "is",
+  "start": 16.66,
+  "end": 16.82,
+  "p": 1.0
+ },
+ {
+  "word": "about",
+  "start": 16.82,
+  "end": 17.04,
+  "p": 1.0
+ },
+ {
+  "word": "four",
+  "start": 17.04,
+  "end": 17.24,
+  "p": 0.62
+ },
+ {
+  "word": "and",
+  "start": 17.24,
+  "end": 17.4,
+  "p": 0.97
+ },
+ {
+  "word": "a",
+  "start": 17.4,
+  "end": 17.46,
+  "p": 1.0
+ },
+ {
+  "word": "half",
+  "start": 17.46,
+  "end": 17.6,
+  "p": 1.0
+ },
+ {
+  "word": "newtons,",
+  "start": 17.6,
+  "end": 18.0,
+  "p": 1.0
+ },
+ {
+  "word": "so",
+  "start": 18.1,
+  "end": 18.18,
+  "p": 1.0
+ },
+ {
+  "word": "every",
+  "start": 18.18,
+  "end": 18.44,
+  "p": 1.0
+ },
+ {
+  "word": "push",
+  "start": 18.44,
+  "end": 18.68,
+  "p": 1.0
+ },
+ {
+  "word": "looks",
+  "start": 18.68,
+  "end": 18.92,
+  "p": 1.0
+ },
+ {
+  "word": "four",
+  "start": 18.92,
+  "end": 19.14,
+  "p": 1.0
+ },
+ {
+  "word": "and",
+  "start": 19.14,
+  "end": 19.26,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 19.26,
+  "end": 19.34,
+  "p": 1.0
+ },
+ {
+  "word": "half",
+  "start": 19.34,
+  "end": 19.42,
+  "p": 1.0
+ },
+ {
+  "word": "times",
+  "start": 19.42,
+  "end": 19.68,
+  "p": 1.0
+ },
+ {
+  "word": "too",
+  "start": 19.68,
+  "end": 19.88,
+  "p": 1.0
+ },
+ {
+  "word": "small.",
+  "start": 19.88,
+  "end": 20.2,
+  "p": 1.0
+ },
+ {
+  "word": "For",
+  "start": 20.42,
+  "end": 20.54,
+  "p": 1.0
+ },
+ {
+  "word": "nine",
+  "start": 20.54,
+  "end": 20.76,
+  "p": 1.0
+ },
+ {
+  "word": "months,",
+  "start": 20.76,
+  "end": 21.06,
+  "p": 1.0
+ },
+ {
+  "word": "those",
+  "start": 21.16,
+  "end": 21.32,
+  "p": 1.0
+ },
+ {
+  "word": "tiny",
+  "start": 21.32,
+  "end": 21.6,
+  "p": 1.0
+ },
+ {
+  "word": "errors",
+  "start": 21.6,
+  "end": 21.94,
+  "p": 1.0
+ },
+ {
+  "word": "quietly",
+  "start": 21.94,
+  "end": 22.4,
+  "p": 1.0
+ },
+ {
+  "word": "add",
+  "start": 22.4,
+  "end": 22.66,
+  "p": 1.0
+ },
+ {
+  "word": "up.",
+  "start": 22.66,
+  "end": 22.9,
+  "p": 1.0
+ },
+ {
+  "word": "September",
+  "start": 23.08,
+  "end": 23.52,
+  "p": 1.0
+ },
+ {
+  "word": "1999.",
+  "start": 23.52,
+  "end": 24.06,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 24.6,
+  "end": 24.74,
+  "p": 1.0
+ },
+ {
+  "word": "orbiter",
+  "start": 24.74,
+  "end": 25.08,
+  "p": 0.84
+ },
+ {
+  "word": "swings",
+  "start": 25.08,
+  "end": 25.42,
+  "p": 1.0
+ },
+ {
+  "word": "behind",
+  "start": 25.42,
+  "end": 25.72,
+  "p": 1.0
+ },
+ {
+  "word": "Mars",
+  "start": 25.72,
+  "end": 26.04,
+  "p": 1.0
+ },
+ {
+  "word": "and",
+  "start": 26.04,
+  "end": 26.22,
+  "p": 1.0
+ },
+ {
+  "word": "never",
+  "start": 26.22,
+  "end": 26.4,
+  "p": 1.0
+ },
+ {
+  "word": "calls",
+  "start": 26.4,
+  "end": 26.68,
+  "p": 1.0
+ },
+ {
+  "word": "home.",
+  "start": 26.68,
+  "end": 26.9,
+  "p": 1.0
+ },
+ {
+  "word": "It",
+  "start": 27.06,
+  "end": 27.2,
+  "p": 1.0
+ },
+ {
+  "word": "was",
+  "start": 27.2,
+  "end": 27.32,
+  "p": 1.0
+ },
+ {
+  "word": "meant",
+  "start": 27.32,
+  "end": 27.44,
+  "p": 1.0
+ },
+ {
+  "word": "to",
+  "start": 27.44,
+  "end": 27.58,
+  "p": 1.0
+ },
+ {
+  "word": "pass",
+  "start": 27.58,
+  "end": 27.78,
+  "p": 1.0
+ },
+ {
+  "word": "226",
+  "start": 27.78,
+  "end": 28.68,
+  "p": 1.0
+ },
+ {
+  "word": "kilometers",
+  "start": 28.68,
+  "end": 29.06,
+  "p": 0.99
+ },
+ {
+  "word": "above",
+  "start": 29.06,
+  "end": 29.36,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 29.36,
+  "end": 29.54,
+  "p": 1.0
+ },
+ {
+  "word": "surface.",
+  "start": 29.54,
+  "end": 29.84,
+  "p": 1.0
+ },
+ {
+  "word": "It",
+  "start": 30.0,
+  "end": 30.2,
+  "p": 0.82
+ },
+ {
+  "word": "came",
+  "start": 30.2,
+  "end": 30.38,
+  "p": 0.99
+ },
+ {
+  "word": "in",
+  "start": 30.38,
+  "end": 30.54,
+  "p": 1.0
+ },
+ {
+  "word": "at",
+  "start": 30.54,
+  "end": 30.66,
+  "p": 1.0
+ },
+ {
+  "word": "around",
+  "start": 30.66,
+  "end": 30.88,
+  "p": 1.0
+ },
+ {
+  "word": "57.",
+  "start": 30.88,
+  "end": 31.26,
+  "p": 0.98
+ },
+ {
+  "word": "The",
+  "start": 31.6,
+  "end": 31.78,
+  "p": 1.0
+ },
+ {
+  "word": "thin",
+  "start": 31.78,
+  "end": 31.98,
+  "p": 1.0
+ },
+ {
+  "word": "Martian",
+  "start": 31.98,
+  "end": 32.34,
+  "p": 1.0
+ },
+ {
+  "word": "air",
+  "start": 32.34,
+  "end": 32.54,
+  "p": 0.99
+ },
+ {
+  "word": "either",
+  "start": 32.54,
+  "end": 32.8,
+  "p": 1.0
+ },
+ {
+  "word": "burned",
+  "start": 32.8,
+  "end": 33.08,
+  "p": 1.0
+ },
+ {
+  "word": "it",
+  "start": 33.08,
+  "end": 33.2,
+  "p": 1.0
+ },
+ {
+  "word": "up",
+  "start": 33.2,
+  "end": 33.36,
+  "p": 1.0
+ },
+ {
+  "word": "or",
+  "start": 33.36,
+  "end": 33.48,
+  "p": 1.0
+ },
+ {
+  "word": "flung",
+  "start": 33.48,
+  "end": 33.74,
+  "p": 1.0
+ },
+ {
+  "word": "it",
+  "start": 33.74,
+  "end": 33.84,
+  "p": 1.0
+ },
+ {
+  "word": "off",
+  "start": 33.84,
+  "end": 33.96,
+  "p": 1.0
+ },
+ {
+  "word": "into",
+  "start": 33.96,
+  "end": 34.14,
+  "p": 1.0
+ },
+ {
+  "word": "space.",
+  "start": 34.14,
+  "end": 34.5,
+  "p": 1.0
+ },
+ {
+  "word": "So",
+  "start": 34.68,
+  "end": 34.82,
+  "p": 1.0
+ },
+ {
+  "word": "how",
+  "start": 34.82,
+  "end": 34.98,
+  "p": 0.98
+ },
+ {
+  "word": "do",
+  "start": 34.98,
+  "end": 35.1,
+  "p": 1.0
+ },
+ {
+  "word": "rocket",
+  "start": 35.1,
+  "end": 35.38,
+  "p": 1.0
+ },
+ {
+  "word": "scientists",
+  "start": 35.38,
+  "end": 35.78,
+  "p": 1.0
+ },
+ {
+  "word": "lose",
+  "start": 35.78,
+  "end": 36.06,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 36.06,
+  "end": 36.18,
+  "p": 1.0
+ },
+ {
+  "word": "$125",
+  "start": 36.18,
+  "end": 36.84,
+  "p": 0.98
+ },
+ {
+  "word": "million",
+  "start": 36.84,
+  "end": 37.3,
+  "p": 1.0
+ },
+ {
+  "word": "spacecraft",
+  "start": 37.3,
+  "end": 37.9,
+  "p": 1.0
+ },
+ {
+  "word": "to",
+  "start": 37.9,
+  "end": 38.18,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 38.18,
+  "end": 38.28,
+  "p": 1.0
+ },
+ {
+  "word": "number?",
+  "start": 38.28,
+  "end": 38.5,
+  "p": 1.0
+ },
+ {
+  "word": "You",
+  "start": 38.66,
+  "end": 38.82,
+  "p": 1.0
+ },
+ {
+  "word": "see,",
+  "start": 38.82,
+  "end": 38.94,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 39.06,
+  "end": 39.12,
+  "p": 1.0
+ },
+ {
+  "word": "number",
+  "start": 39.12,
+  "end": 39.3,
+  "p": 1.0
+ },
+ {
+  "word": "means",
+  "start": 39.3,
+  "end": 39.56,
+  "p": 1.0
+ },
+ {
+  "word": "nothing",
+  "start": 39.56,
+  "end": 39.86,
+  "p": 1.0
+ },
+ {
+  "word": "without",
+  "start": 39.86,
+  "end": 40.08,
+  "p": 1.0
+ },
+ {
+  "word": "its",
+  "start": 40.08,
+  "end": 40.32,
+  "p": 1.0
+ },
+ {
+  "word": "unit.",
+  "start": 40.32,
+  "end": 40.58,
+  "p": 1.0
+ },
+ {
+  "word": "Ever",
+  "start": 40.74,
+  "end": 40.88,
+  "p": 1.0
+ },
+ {
+  "word": "followed",
+  "start": 40.88,
+  "end": 41.2,
+  "p": 1.0
+ },
+ {
+  "word": "a",
+  "start": 41.2,
+  "end": 41.3,
+  "p": 1.0
+ },
+ {
+  "word": "recipe",
+  "start": 41.3,
+  "end": 41.6,
+  "p": 1.0
+ },
+ {
+  "word": "that",
+  "start": 41.6,
+  "end": 41.8,
+  "p": 1.0
+ },
+ {
+  "word": "just",
+  "start": 41.8,
+  "end": 41.96,
+  "p": 1.0
+ },
+ {
+  "word": "says",
+  "start": 41.96,
+  "end": 42.18,
+  "p": 1.0
+ },
+ {
+  "word": "two",
+  "start": 42.18,
+  "end": 42.36,
+  "p": 0.96
+ },
+ {
+  "word": "of",
+  "start": 42.36,
+  "end": 42.52,
+  "p": 1.0
+ },
+ {
+  "word": "sugar?",
+  "start": 42.52,
+  "end": 42.82,
+  "p": 1.0
+ },
+ {
+  "word": "Spoons",
+  "start": 42.94,
+  "end": 43.3,
+  "p": 1.0
+ },
+ {
+  "word": "or",
+  "start": 43.3,
+  "end": 43.4,
+  "p": 1.0
+ },
+ {
+  "word": "cups?",
+  "start": 43.4,
+  "end": 43.68,
+  "p": 1.0
+ },
+ {
+  "word": "Same",
+  "start": 43.8,
+  "end": 44.0,
+  "p": 1.0
+ },
+ {
+  "word": "number.",
+  "start": 44.0,
+  "end": 44.24,
+  "p": 1.0
+ },
+ {
+  "word": "Very",
+  "start": 44.36,
+  "end": 44.52,
+  "p": 1.0
+ },
+ {
+  "word": "different",
+  "start": 44.52,
+  "end": 44.76,
+  "p": 1.0
+ },
+ {
+  "word": "cake.",
+  "start": 44.76,
+  "end": 45.04,
+  "p": 1.0
+ },
+ {
+  "word": "The",
+  "start": 45.2,
+  "end": 45.4,
+  "p": 1.0
+ },
+ {
+  "word": "ship",
+  "start": 45.4,
+  "end": 45.58,
+  "p": 0.99
+ },
+ {
+  "word": "sent",
+  "start": 45.58,
+  "end": 45.76,
+  "p": 1.0
+ },
+ {
+  "word": "to",
+  "start": 45.76,
+  "end": 45.9,
+  "p": 1.0
+ },
+ {
+  "word": "study",
+  "start": 45.9,
+  "end": 46.14,
+  "p": 1.0
+ },
+ {
+  "word": "the",
+  "start": 46.14,
+  "end": 46.26,
+  "p": 1.0
+ },
+ {
+  "word": "weather",
+  "start": 46.26,
+  "end": 46.46,
+  "p": 1.0
+ },
+ {
+  "word": "on",
+  "start": 46.46,
+  "end": 46.64,
+  "p": 1.0
+ },
+ {
+  "word": "Mars",
+  "start": 46.64,
+  "end": 46.9,
+  "p": 1.0
+ },
+ {
+  "word": "became",
+  "start": 46.9,
+  "end": 47.16,
+  "p": 1.0
+ },
+ {
+  "word": "part",
+  "start": 47.16,
+  "end": 47.4,
+  "p": 1.0
+ },
+ {
+  "word": "of",
+  "start": 47.4,
+  "end": 47.52,
+  "p": 1.0
+ },
+ {
+  "word": "it.",
+  "start": 47.52,
+  "end": 47.64,
+  "p": 1.0
+ }
+]

@@ -1,0 +1,35 @@
+# Himalaya Mein Samundar – Bhaag 3 (series of 5)
+- Slug / folder: projects/2026-12-04_himalaya-samundar-bhaag3 (series notes live in bhaag1/notes/project.md)
+- Mode: B (true science) with a fictional everyman (Tenzin + yak Bholu). Fictional characters, real geology: say so in the description.
+- Format: 3D (kb/10), part-wise → each Bhaag max 60 s, BHAAG N on thumbnail + "Bhaag N" in description.
+- Status: intake (script from ChatGPT, chat "Suggest Nepal Topics")
+- Owner asks (4 Dec 2026): Nepal, curious kind, ~5 parts, every part ends on a curious cliffhanger, Claude picks the topic.
+- Topic pick: ChatGPT Phase 1 #3 "Nepal ke pahadon mein samundar ke jeev" (picked by Claude: only topic that carries 5 parts).
+
+## Series arc (ChatGPT Phase 2, checked by Claude)
+1. Pahad par samundar ka patthar: Tenzin finds an ammonite fossil ~4,000 m, Mustang → "samundar yahan aaya kaise?" (analogy: hoofprint in mud)
+2. Bharat ka safar: India a separate landmass, Tethys sea, drift ~15–20 cm/yr (est.) → "takkar ne kya kiya?" (snail)
+3. Takkar: collision ~5–6 crore yrs ago (debated 34–65 Ma), seabed folds/uplifts → "Everest ki choti par?" (carpet folds)
+4. Everest summit: Ordovician marine limestone (~46–47 crore yrs), crinoid/trilobite/ostracod fragments → "takkar aaj bhi ruki nahi" (shell on rising platform)
+5. Aaj bhi: convergence ~4–5 cm/yr; 25 Apr 2015 Mw 7.8, Everest ~3 cm SW (horizontal) → payoff: sea in a herder's hand (heavy box/friction)
+
+## Facts + sources (from ChatGPT fact sheet; Claude spot-checked)
+- Jurassic ammonites, Muktinath area (paper 1983, "On some Jurassic ammonites from Muktinath"); Muktinath ~3,800 m (Nepal Tourism Board). Jurassic ≈ 201–143 Ma.
+- Ammonite = extinct marine cephalopod (squid/nautilus relative), NOT a snail. Script must say "ghonge jaisa khol".
+- India drift: Kumar et al. 2007 Nature ~18–20 cm/yr; MIT ~15 cm/yr; 2024 Nature peak ~18 cm/yr. Speed varied → say "kareeb 15 se 20 cm".
+- Collision: commonly 50–55 Ma; published range 34–65 Ma → "kareeb 5–6 crore saal pehle".
+- Everest 8,848.86 m (Nepal–China, 8 Dec 2020). Summit = Qomolangma Fm, Ordovician limestone (Sakai et al. 2005; IUGS).
+- 2015 Gorkha quake Mw 7.8, 25 Apr 2015; Everest ~3 cm SW (survey/GPS data reported by USGS/Chinese survey). Not a height gain.
+- Don't use the 2024 river-capture uplift theory (disputed 2026).
+
+## Fact flags / doubts
+- Tenzin, Bholu and the find are fictional → description must say "story characters fictional, science real" (hard rule 7).
+- Avoid "Shaligram"/religious angle (owner-safe choice; Kali Gandaki ammonites are sacred to many).
+
+## Approvals
+- [ ] script/HANDOFF
+- [ ] VO MP3 received (≤ ~58 s)
+- [ ] shot table
+- [ ] character sheet
+- [ ] preview
+- [ ] final delivered
